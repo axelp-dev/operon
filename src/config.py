@@ -1,36 +1,92 @@
+from dataclasses import dataclass
 from pathlib import Path
 
-# --- ENVIRONMENT ------------------------------
+from src.logger import OperonLogger
+from langchain_ollama import ChatOllama
 
-DATA_DIR = Path("data")
-PDF_DIR = DATA_DIR / "pdf"
-XML_DIR = DATA_DIR / "xml"
-INDEX_PATH = DATA_DIR / "index.json"
-HISTORY_PATH = DATA_DIR / "history.json"
+from src.models import build_llm
+from src.profiles import load_runtime_config
 
-HEADERS = {"User-Agent": "OperonBiblioBot/0.1 (mailto:contact@operon.local)"}
 
-GEO_ANCHOR = "(TITLE:Madagascar OR ABSTRACT:Madagascar OR TITLE:Malagasy OR ABSTRACT:Malagasy OR TITLE:Africa OR ABSTRACT:Africa)"
-STOP_KEYWORDS = {
-    "madagascar",
-    "malagasy",
-    "africa",
-    "population",
-    "genetics",
-    "genomics",
-    "climate change",
-    "local adaptation",
-    "ecological niche modeling",
-}
+@dataclass(frozen=True)
+class SearchConfig:
+    max_results: int
+    max_iter: int
+    min_score: int
+    stop_keywords: list[str]
+    seed_queries: list[str]
 
-CONTEXT = """
-You are evaluating scientific abstracts for a research project on human population genetics and the genetic origins of Madagascar (Austronesian and Bantu admixture, Indian Ocean migrations, human population genomics methods).
 
-Rate the relevance of each article from 0 to 5 using these calibration examples:
-- Score 5: "Genome-wide analysis of Malagasy populations reveals Austronesian and Bantu admixture" -> Human population genetics of Madagascar.
-- Score 4: "Population genomics of Austronesian expansion across Island Southeast Asia and the Indian Ocean" -> Regional human migration/admixture directly linked to Madagascar.
-- Score 3: "Inferring complex admixture history using haplotype-sharing and f-statistics in human cohorts" -> Population genomics methods applicable to human ancestry.
-- Score 0: "Phylogeography of Malagasy frogs / lemurs / malaria parasites / livestock" -> Non-human organisms, ecology, or clinical medicine.
+@dataclass(frozen=True)
+class SnowballConfig:
+    min_score: int
+    min_refs: int
+    max_selected: int
 
-Extract 3 to 5 concise English scientific keywords if score >= 3.
-"""
+
+@dataclass(frozen=True)
+class OperonContext:
+    """Immutable execution context injected in all LangGraph nodes"""
+
+    profile_name: str
+    data_dir: Path
+    context_prompt: str
+    llm: ChatOllama
+    log: OperonLogger
+    search: SearchConfig
+    snowball: SnowballConfig
+
+    @property
+    def index_path(self) -> Path:
+        return self.data_dir / "index.json"
+
+    @property
+    def history_path(self) -> Path:
+        return self.data_dir / "history.json"
+
+    @property
+    def log_path(self) -> Path:
+        return self.data_dir / "operon.log"
+
+
+def load_operon_context(profile_override: str | None = None) -> OperonContext:
+    """Load Operon context from TOML file using given profile"""
+
+    # Load profile & config
+    _, global_cfg, profile_cfg, folder = load_runtime_config(profile_override)
+
+    search_config = SearchConfig(
+        max_results=profile_cfg["search"]["max_results"],
+        max_iter=profile_cfg["search"]["max_iter"],
+        min_score=profile_cfg["search"]["min_score"],
+        stop_keywords=profile_cfg["search"]["stop_keywords"],
+        seed_queries=profile_cfg["search"]["seed_queries"],
+    )
+
+    snowball_config = SnowballConfig(
+        min_score=profile_cfg["snowball"]["min_score"],
+        min_refs=profile_cfg["snowball"]["min_refs"],
+        max_selected=profile_cfg["snowball"]["max_selected"],
+    )
+
+    # Init Ollama model
+    llm = build_llm(
+        base_url=global_cfg["llm"]["base_url"],
+        model=global_cfg["llm"]["model"],
+    )
+
+    # Init logger
+    log = OperonLogger()
+    log.setup(log_file=folder / "operon.log")
+
+    config = OperonContext(
+        profile_name=profile_cfg["project"]["name"],
+        data_dir=folder,
+        context_prompt=profile_cfg["prompt"]["context"],
+        llm=llm,
+        log=log,
+        search=search_config,
+        snowball=snowball_config,
+    )
+
+    return config
