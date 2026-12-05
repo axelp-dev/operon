@@ -102,6 +102,3 @@ class OperonLogger:
 
     def debug(self, scope: str, msg: str) -> None:
         self._logger.debug(msg, extra={"scope": scope.upper()})
-
-
-log = OperonLogger()

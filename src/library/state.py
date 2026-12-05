@@ -95,8 +95,6 @@ class BaseLibraryState(TypedDict):
 
 class FetchState(BaseLibraryState):
     # --- Query Management ---
-    # Max query results
-    max_results: int
     # Next queries in the stack to fetch
     next_queries: list[str]
     seen_queries: list[str]
@@ -107,14 +105,6 @@ class FetchState(BaseLibraryState):
 
 
 class SnowballState(BaseLibraryState):
-    # --- Config ---
-    # Min score for an article to search its references
-    min_score: int
-    # Number of minimal citations for a reference to be fetched
-    min_refs: int
-    # Max number init articles to select in index.json
-    max_selected: int
-
     # --- Containers ---
     # Selected articles for references extention
     selected_articles: list[ArticleMeta]

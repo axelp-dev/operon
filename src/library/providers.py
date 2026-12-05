@@ -8,11 +8,12 @@ from pathlib import Path
 import httpx
 from langchain_core.tools import tool
 
-from src.config import HEADERS
 from src.library.state import ArticleMeta
-from src.logger import log
+from src.logger import OperonLogger
 
-# --- HERLPERS -------------------------------
+HEADERS = {"User-Agent": "OperonBiblioBot/0.1 (mailto:contact@operon.local)"}
+
+# --- HELPERS -------------------------------
 
 
 def _reconstruct_openalex_abstract(inverted_index: dict | None) -> str:
@@ -330,7 +331,7 @@ def get_references_openalex(pmid: str, doi: str | None = None) -> list[str]:
     return [u.rstrip("/").split("/")[-1] for u in raw_urls if u]
 
 
-def fetch_article_references(article: ArticleMeta) -> list[str]:
+def fetch_article_references(article: ArticleMeta, log: OperonLogger) -> list[str]:
     """
     Get IDs from cited articles cited by an ArticleMeta object
     using sequential fallback (EuropePMC -> NCBI_PubMed -> OpenAlex).

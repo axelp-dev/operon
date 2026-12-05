@@ -6,13 +6,13 @@ JSON <-> LangGraph managing functions
 import json
 from pathlib import Path
 
-from src.config import DATA_DIR
 from src.library.state import ArticleMeta
 
 
 def _load_json_database(db_path: Path) -> dict:
     """Load json database from given path"""
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    data_dir = db_path.parent
+    data_dir.mkdir(parents=True, exist_ok=True)
     index = {}
     if db_path.exists():
         index = json.loads(db_path.read_text(encoding="utf-8"))
