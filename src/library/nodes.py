@@ -4,7 +4,9 @@
 
 import json
 
-from src.config import CONTEXT, HISTORY_PATH, INDEX_PATH
+from langgraph.runtime import Runtime
+
+from src.config import OperonContext
 from src.library.llm_tasks import generate_llm_queries, parse_article
 from src.library.providers import (
     download_pmc_assets,
@@ -17,7 +19,6 @@ from src.library.providers import (
 )
 from src.library.state import BaseLibraryState, FetchState, SnowballState
 from src.library.storage import _load_json_database, get_min_scored_articles
-from src.logger import log
 
 # --- PROVIDERS -------------------------------
 
@@ -31,14 +32,16 @@ SEARCH_PROVIDERS = [
 # --- NODES -------------------------------
 
 
-def node_fetch_refs(state: SnowballState) -> dict:
+def node_fetch_refs(state: SnowballState, runtime: Runtime[OperonContext]) -> dict:
     """Get articles from current library and
     extend it using cited references"""
 
     # --- Step 1 : Get articles from actual librry ---
-    index = _load_json_database(db_path=INDEX_PATH)
+    index = _load_json_database(db_path=runtime.context.index_path)
     articles = get_min_scored_articles(
-        index=index, min_score=state["min_score"], max_articles=state["max_selected"]
+        index=index,
+        min_score=runtime.context.snowball.min_score,
+        max_articles=runtime.context.snowball.max_selected,
     )
 
     # --- Step 2 : fetch references for article batch ---
@@ -47,7 +50,9 @@ def node_fetch_refs(state: SnowballState) -> dict:
 
     refs_2_arts: dict[str, set[str]] = {}
     for art in articles:
-        refs = batch_refs.get(art.pmid) or fetch_article_references(art)
+        refs = batch_refs.get(art.pmid) or fetch_article_references(
+            art, runtime.context.log
+        )
         art.references = refs
         for ref in refs:
             refs_2_arts.setdefault(ref, set()).add(art.pmid)
@@ -60,22 +65,22 @@ def node_fetch_refs(state: SnowballState) -> dict:
             key=lambda item: len(item[1]),
             reverse=True,
         )
-        if len(pmids) >= state["min_refs"]
-    ][: state["max_selected"]]
+        if len(pmids) >= runtime.context.snowball.min_refs
+    ][: runtime.context.snowball.max_selected]
 
-    log.search(
-        msg=f"Found {len(refs_2_arts)} unique refs -> hydrating top {len(top_ref_ids)} (min_refs={state['min_refs']})"
+    runtime.context.log.search(
+        msg=f"Found {len(refs_2_arts)} unique refs -> hydrating top {len(top_ref_ids)} (min_refs={runtime.context.snowball.min_refs})"
     )
 
     hydrated_candidates = fetch_articles_by_ids(top_ref_ids)
     return {"raw_candidates": hydrated_candidates}
 
 
-def node_search(state: FetchState) -> dict:
+def node_search(state: FetchState, runtime: Runtime[OperonContext]) -> dict:
     """
     Deterministic searching node with automatic provider fallback.
     """
-    log.wave(state["n_iter"], state["max_iter"])
+    runtime.context.log.wave(state["n_iter"], state["max_iter"])
 
     # Get next query
     query = state["next_queries"][0]
@@ -86,12 +91,14 @@ def node_search(state: FetchState) -> dict:
     for provider_name, search_tool in SEARCH_PROVIDERS:
         try:
             results = search_tool.invoke(
-                {"query": query, "max_results": state["max_results"]}
+                {"query": query, "max_results": runtime.context.search.max_results}
             )
-            log.query(f"({provider_name}) Found {len(results)} articles using {query}")
+            runtime.context.log.query(
+                f"({provider_name}) Found {len(results)} articles using {query}"
+            )
             break  # Succès -> on sort de la boucle de fallback
         except Exception as exc:
-            log.warn(
+            runtime.context.log.warn(
                 f"({provider_name}) Failed ({type(exc).__name__}), trying next provider..."
             )
 
@@ -103,7 +110,9 @@ def node_search(state: FetchState) -> dict:
     }
 
 
-def node_filter_existing_articles(state: BaseLibraryState) -> dict:
+def node_filter_existing_articles(
+    state: BaseLibraryState, runtime: Runtime[OperonContext]
+) -> dict:
     """Filter existing articles in FetchState["raw_candidates"]
     and return only non existing articles.
     Modify state 'new_articles' list and re-init 'raw_candidates' one.
@@ -111,8 +120,8 @@ def node_filter_existing_articles(state: BaseLibraryState) -> dict:
 
     # --- Load JSON database ---
     # index.json -> saved articles
-    index = _load_json_database(INDEX_PATH)
-    history = _load_json_database(HISTORY_PATH)
+    index = _load_json_database(runtime.context.index_path)
+    history = _load_json_database(runtime.context.history_path)
 
     # --- Create new_items dict ---
     new_items = []
@@ -120,17 +129,21 @@ def node_filter_existing_articles(state: BaseLibraryState) -> dict:
         if art["pmid"] not in index and art["pmid"] not in history:
             art["status"] = "pending_parsing"
             new_items.append(art)
-    log.filter(
+    runtime.context.log.filter(
         f"Keeping {len(new_items)} articles from {len(state['raw_candidates'])} raw candidates"
     )
     return {"new_articles": new_items, "raw_candidates": []}
 
 
-def node_read_articles(state: BaseLibraryState) -> dict:
+def node_read_articles(
+    state: BaseLibraryState, runtime: Runtime[OperonContext]
+) -> dict:
     """Read all articles using Ollama model to retrieve
     methods, keywords and related articles"""
 
-    log.read(f"Starting reading {len(state['new_articles'])} articles...")
+    runtime.context.log.read(
+        f"Starting reading {len(state['new_articles'])} articles..."
+    )
 
     accepted_articles = []
     rejected_articles = []
@@ -139,15 +152,17 @@ def node_read_articles(state: BaseLibraryState) -> dict:
     for i, art in enumerate(state["new_articles"], start=1):
         if art["status"] == "pending_parsing":
             uid = art.get("doi") or art["pmid"]
-            log.reading_progress(i, total, uid)
+            runtime.context.log.reading_progress(i, total, uid)
 
             # Build article str
             article_str = f"""title : {art["title"]}, year : {art["year"]}, abtract : {art["abstract"]}"""
 
             # Call the tool
-            eval = parse_article(CONTEXT, article_str)
-            keep = eval.score >= 3
-            log.article(i, total, uid, eval.score, keep)
+            eval = parse_article(
+                runtime.context.llm, runtime.context.context_prompt, article_str
+            )
+            keep = eval.score >= runtime.context.search.min_score
+            runtime.context.log.article(i, total, uid, eval.score, keep)
 
             if keep:
                 # Append the eval to the article
@@ -163,7 +178,7 @@ def node_read_articles(state: BaseLibraryState) -> dict:
     return {"new_articles": accepted_articles, "rejected_articles": rejected_articles}
 
 
-def node_save_index(state: BaseLibraryState) -> dict:
+def node_save_index(state: BaseLibraryState, runtime: Runtime[OperonContext]) -> dict:
     """
     Save new_articles into index.json database
     & puh 'rejected_articles' into history.json to prevent
@@ -171,8 +186,8 @@ def node_save_index(state: BaseLibraryState) -> dict:
     """
 
     # --- Load JSON database ---
-    index = _load_json_database(INDEX_PATH)
-    history = _load_json_database(HISTORY_PATH)
+    index = _load_json_database(runtime.context.index_path)
+    history = _load_json_database(runtime.context.history_path)
 
     # --- Save articles ---
     for art in state["new_articles"]:
@@ -181,37 +196,40 @@ def node_save_index(state: BaseLibraryState) -> dict:
     for art in state["rejected_articles"]:
         history[art["pmid"]] = art
 
-    INDEX_PATH.write_text(
+    runtime.context.index_path.write_text(
         json.dumps(index, indent=2, ensure_ascii=False), encoding="utf-8"
     )
-    HISTORY_PATH.write_text(
+    runtime.context.history_path.write_text(
         json.dumps(history, indent=2, ensure_ascii=False), encoding="utf-8"
     )
 
-    log.index(f"Saved {len(state['new_articles'])} accepted articles in {INDEX_PATH}")
-    log.index(
-        f"Saved {len(state['rejected_articles'])} rejected articles in {HISTORY_PATH}"
+    runtime.context.log.index(
+        f"Saved {len(state['new_articles'])} accepted articles in {runtime.context.index_path}"
+    )
+    runtime.context.log.index(
+        f"Saved {len(state['rejected_articles'])} rejected articles in {runtime.context.history_path}"
     )
     return {}
 
 
-def node_build_queries_llm(state: FetchState) -> dict:
+def node_build_queries_llm(state: FetchState, runtime: Runtime[OperonContext]) -> dict:
 
-    log.query("Building queries with LLM...")
+    runtime.context.log.query("Building queries with LLM...")
 
     new_queries = generate_llm_queries(
-        context=CONTEXT,
+        context=runtime.context.context_prompt,
+        llm=runtime.context.llm,
         accepted_articles=state["new_articles"],
         seen_queries=state["seen_queries"],
         n_queries=3,
     )
-    log.query(f"Generated {len(new_queries)}")
-    log.query(f"New Queries : {new_queries}")
+    runtime.context.log.query(f"Generated {len(new_queries)}")
+    runtime.context.log.query(f"New Queries : {new_queries}")
 
     return {"next_queries": state["next_queries"] + new_queries}
 
 
-def node_download(state: FetchState) -> dict:
+def node_download(state: FetchState, runtime: Runtime[OperonContext]) -> dict:
     """Download both PDF and XML assets for filtered articles."""
     updated = []
     for art in state["new_articles"]:
@@ -232,12 +250,12 @@ def node_download(state: FetchState) -> dict:
 
         if art["pdf_path"] or art["xml_path"]:
             art["status"] = "pending_parse"
-            log.search(
+            runtime.context.log.search(
                 f"[Download] {art['pmid']} -> PDF: {bool(art['pdf_path'])} | XML: {bool(art['xml_path'])}"
             )
         else:
             art["status"] = "no_content"
-            log.search("Unable to download assets for {art['pmid']}")
+            runtime.context.log.search("Unable to download assets for {art['pmid']}")
 
         updated.append(art)
 
@@ -247,33 +265,35 @@ def node_download(state: FetchState) -> dict:
 # --- CONDITIONNAL NODES -------------------------------
 
 
-def route_after_filter(state: FetchState) -> str:
+def route_after_filter(state: FetchState, runtime: Runtime[OperonContext]) -> str:
     """Decide to continue download of not"""
     if len(state["new_articles"]) > 0:
         return "read"
     if len(state["next_queries"]) > 0:
-        log.info("0 new articles, trying next queued query...")
+        runtime.context.log.info("0 new articles, trying next queued query...")
         return "search"
-    log.info("No new articles, trying next queued query...")
+    runtime.context.log.info("No new articles, trying next queued query...")
     return "end"
 
 
-def route_after_indexing(state: FetchState) -> str:
+def route_after_indexing(state: FetchState, runtime: Runtime[OperonContext]) -> str:
     """Decide to query new articles or not"""
     if state["n_iter"] == state["max_iter"]:
-        log.info("max_iter reached")
+        runtime.context.log.info("max_iter reached")
         return "end"
     return "build_queries"
 
 
-def route_after_building_queries(state: FetchState) -> str:
+def route_after_building_queries(
+    state: FetchState, runtime: Runtime[OperonContext]
+) -> str:
     """Decide to restart querying of not accroding
     to the query number"""
     if len(state["next_queries"]) == 0:
-        log.info("No queries in the stack. Stopping...")
+        runtime.context.log.info("No queries in the stack. Stopping...")
         return "end"
     else:
-        log.info(
+        runtime.context.log.info(
             f"[Continue] Restart query for iter {state['n_iter']}/{state['max_iter']}..."
         )
         return "query"

@@ -5,12 +5,13 @@ LLM calls tools and helpers
 from typing import cast
 
 from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_ollama import ChatOllama
 
 from src.library.state import ArticleEvaluation, QueryBatch
-from src.models import qwen_llm, qwen_llm_25
 
 
 def generate_llm_queries(
+    llm: ChatOllama,
     context: str,
     accepted_articles: list[dict],
     seen_queries: list[str],
@@ -40,7 +41,7 @@ Rules:
 3. Focus ONLY on human populations and genomics.
 4. Do NOT repeat these already executed queries: {seen_queries}
 """
-    planner_llm = qwen_llm.with_structured_output(QueryBatch)
+    planner_llm = llm.with_structured_output(QueryBatch)
     res = planner_llm.invoke(
         [
             SystemMessage(content=context),
@@ -53,12 +54,12 @@ Rules:
     return [q.strip() for q in batch.queries if q.strip().lower() not in seen_norm]
 
 
-def parse_article(context: str, article_str: str) -> ArticleEvaluation:
+def parse_article(llm: ChatOllama, context: str, article_str: str) -> ArticleEvaluation:
     """Parse article using Ollama and return ArticleEvaluation
     object"""
     # Devine output format - ArticleEvaluation
     # evaluator_llm = qwen_llm.with_structured_output(ArticleEvaluation)
-    evaluator_llm = qwen_llm_25.with_structured_output(ArticleEvaluation)
+    evaluator_llm = llm.with_structured_output(ArticleEvaluation)
     # Build prompt using CONTEXT and article_str content
     messages = [
         SystemMessage(content=context),

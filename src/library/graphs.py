@@ -6,6 +6,7 @@ Orepon library module
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 
+from src.config import OperonContext
 from src.library.nodes import (
     node_build_queries_llm,
     node_fetch_refs,
@@ -17,16 +18,16 @@ from src.library.nodes import (
     route_after_filter,
     route_after_indexing,
 )
-from src.library.state import BaseLibraryState, FetchState, SnowballState
+from src.library.state import FetchState, SnowballState
 
 # --- BUILD GRAPHS -------------------------------
 
 
-def build_search_graph() -> CompiledStateGraph:
+def build_search_graph() -> CompiledStateGraph[FetchState, OperonContext]:
     """Build & Compile search graph for
     articles parsing & evaluation
     """
-    builder = StateGraph(FetchState)
+    builder = StateGraph(FetchState, context_schema=OperonContext)
 
     # Nodes
     builder.add_node("search", node_search)
@@ -61,13 +62,13 @@ def build_search_graph() -> CompiledStateGraph:
     return fetch_graph
 
 
-def build_snowball_graph() -> CompiledStateGraph:
+def build_snowball_graph() -> CompiledStateGraph[SnowballState, OperonContext]:
     """
     Build a snowball search LangGraph object for
     in-depth references exploration from existing
     articles in library.
     """
-    builder = StateGraph(SnowballState)
+    builder = StateGraph(SnowballState, context_schema=OperonContext)
 
     # Nodes definitions
     builder.add_node("fetch_refs", node_fetch_refs)
