@@ -54,15 +54,19 @@ class OperonContext:
         return self.data_dir / "runs.json"
 
 
-def load_operon_context(profile_override: str | None = None) -> OperonContext:
+def load_operon_context(
+    profile_override: str | None = None, max_iter: int | None = None
+) -> OperonContext:
     """Load Operon context from TOML file using given profile"""
 
     # Load profile & config
     _, global_cfg, profile_cfg, folder = load_runtime_config(profile_override)
+    if max_iter == None:
+        max_iter = int(profile_cfg["search"]["max_iter"])
 
     search_config = SearchConfig(
         max_results=profile_cfg["search"]["max_results"],
-        max_iter=profile_cfg["search"]["max_iter"],
+        max_iter=max_iter,
         min_score=profile_cfg["search"]["min_score"],
         stop_keywords=profile_cfg["search"]["stop_keywords"],
         seed_queries=profile_cfg["search"]["seed_queries"],

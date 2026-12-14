@@ -51,7 +51,7 @@ def cmd_profile_list(args: argparse.Namespace) -> None:
 
 def cmd_library_search(args: argparse.Namespace) -> None:
     # Init OperonConfig
-    ctx = load_operon_context(profile_override=args.profile)
+    ctx = load_operon_context(profile_override=args.profile, max_iter=args.max_iter)
 
     # Build graph
     fetch_graph = build_search_graph()

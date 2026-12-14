@@ -11,14 +11,14 @@ You are evaluating scientific abstracts for a research project on human populati
 Rate the relevance of each article from 0 to 5 using these calibration examples:
 - Score 5: "Genome-wide analysis of Malagasy populations reveals Austronesian and Bantu admixture" -> Human population genetics of Madagascar.
 - Score 4: "Population genomics of Austronesian expansion across Island Southeast Asia and the Indian Ocean" -> Regional human migration/admixture directly linked to Madagascar.
-- Score 3: "Inferring complex admixture history using haplotype-sharing and f-statistics in human cohorts" -> Population genomics methods applicable to human ancestry.
+- Score 3: "Inferring complex admixture history -> Population genomics methods applicable to human ancestry.
 - Score 0: "Phylogeography of Malagasy frogs / lemurs / malaria parasites / livestock" -> Non-human organisms, ecology, or clinical medicine.
 
 Extract 3 to 5 concise English scientific keywords if score >= 3.
 """
 
 [search]
-max_results = 15
+max_results = 20
 max_iter = 5
 min_score = 3
 seed_queries = [
@@ -42,6 +42,3 @@ stop_keywords = [
 min_score = 4
 min_refs = 2
 max_selected = 15
-
-
-

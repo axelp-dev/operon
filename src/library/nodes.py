@@ -72,8 +72,28 @@ def node_fetch_refs(state: SnowballState, runtime: Runtime[OperonContext]) -> di
     runtime.context.log.search(
         msg=f"Found {len(refs_2_arts)} unique refs -> hydrating top {len(top_ref_ids)} (min_refs={runtime.context.snowball.min_refs})"
     )
-
     hydrated_candidates = fetch_articles_by_ids(top_ref_ids)
+
+    # --- Save Query in runs.json ---
+    # Open data/<profile>/runs.json
+    runs = _load_json_database(runtime.context.runs_saves)
+    # Get next run key
+    run_key = len(runs.keys())
+    # Create dictionnary to dump
+    runs[run_key] = {
+        "timestamp": str(datetime.now())[:17],
+        "command": "snowball",
+        "new_references": len(hydrated_candidates),
+        "model": runtime.context.model_name,
+        "candidated_evaluated": None,
+        "accepted": None,
+        "rejected": None,
+    }
+    # Dump content
+    runtime.context.runs_saves.write_text(
+        json.dumps(runs, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+
     return {"raw_candidates": hydrated_candidates}
 
 
