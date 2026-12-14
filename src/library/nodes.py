@@ -3,6 +3,7 @@
 # ==========================================================
 
 import json
+from datetime import datetime
 
 from langgraph.runtime import Runtime
 
@@ -84,7 +85,6 @@ def node_search(state: FetchState, runtime: Runtime[OperonContext]) -> dict:
 
     # Get next query
     query = state["next_queries"][0]
-    # Delete used query from query list
     remaining_queries = state["next_queries"][1:]
 
     results = []
@@ -101,6 +101,26 @@ def node_search(state: FetchState, runtime: Runtime[OperonContext]) -> dict:
             runtime.context.log.warn(
                 f"({provider_name}) Failed ({type(exc).__name__}), trying next provider..."
             )
+
+    # --- Save Query in runs.json ---
+    # Open data/<profile>/runs.json
+    runs = _load_json_database(runtime.context.runs_saves)
+    # Get next run key
+    run_key = len(runs.keys())
+    # Create dictionnary to dump
+    runs[run_key] = {
+        "timestamp": str(datetime.now())[:17],
+        "command": "search",
+        "query": query,
+        "model": runtime.context.model_name,
+        "candidated_evaluated": None,
+        "accepted": None,
+        "rejected": None,
+    }
+    # Dump content
+    runtime.context.runs_saves.write_text(
+        json.dumps(runs, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
 
     return {
         "raw_candidates": results,
@@ -132,7 +152,7 @@ def node_filter_existing_articles(
     runtime.context.log.filter(
         f"Keeping {len(new_items)} articles from {len(state['raw_candidates'])} raw candidates"
     )
-    return {"new_articles": new_items, "raw_candidates": []}
+    return {"new_articles": new_items}
 
 
 def node_read_articles(
@@ -190,11 +210,25 @@ def node_save_index(state: BaseLibraryState, runtime: Runtime[OperonContext]) ->
     history = _load_json_database(runtime.context.history_path)
 
     # --- Save articles ---
+    # Computate stats on articles
     for art in state["new_articles"]:
         index[art["pmid"]] = art
 
     for art in state["rejected_articles"]:
         history[art["pmid"]] = art
+
+    # --- Save Query in runs.json ---
+    # Open data/<profile>/runs.json
+    runs = _load_json_database(runtime.context.runs_saves)
+    # Update current run dump with articles stats
+    current_key = list(runs.keys())[-1]
+    runs[current_key]["candidated_evaluated"] = len(state["raw_candidates"])
+    runs[current_key]["accepted"] = len(state["new_articles"])
+    runs[current_key]["rejected"] = len(state["rejected_articles"])
+    # Dump content
+    runtime.context.runs_saves.write_text(
+        json.dumps(runs, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
 
     runtime.context.index_path.write_text(
         json.dumps(index, indent=2, ensure_ascii=False), encoding="utf-8"
@@ -209,7 +243,7 @@ def node_save_index(state: BaseLibraryState, runtime: Runtime[OperonContext]) ->
     runtime.context.log.index(
         f"Saved {len(state['rejected_articles'])} rejected articles in {runtime.context.history_path}"
     )
-    return {}
+    return {"raw_candidates": []}
 
 
 def node_build_queries_llm(state: FetchState, runtime: Runtime[OperonContext]) -> dict:

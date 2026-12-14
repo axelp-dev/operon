@@ -1,0 +1,38 @@
+{
+  "0": {
+    "timestamp": "2026-12-14 11:02:",
+    "command": "search",
+    "query": "(TITLE:Madagascar OR ABSTRACT:Madagascar OR TITLE:Malagasy OR ABSTRACT:Malagasy OR TITLE:Africa OR ABSTRACT:Africa)",
+    "model": "qwen2.5:3b",
+    "candidated_evaluated": 14,
+    "accepted": 0,
+    "rejected": 14
+  },
+  "1": {
+    "timestamp": "2026-12-14 11:03:",
+    "command": "search",
+    "query": "HUMAN ADMIXTURE AND (INDIAN OCEAN OR COMOROS OR MADAGASCAR)",
+    "model": "qwen2.5:3b",
+    "candidated_evaluated": 15,
+    "accepted": 6,
+    "rejected": 9
+  },
+  "2": {
+    "timestamp": "2026-12-14 11:03:",
+    "command": "search",
+    "query": "POPULATION GENOMICS AND (INDIAN OCEAN OR COMOROS OR MADAGASCAR)",
+    "model": "qwen2.5:3b",
+    "candidated_evaluated": 14,
+    "accepted": 0,
+    "rejected": 8
+  },
+  "3": {
+    "timestamp": "2026-12-14 11:04:",
+    "command": "search",
+    "query": "HUMAN GENOMICS AND (AUSTRONESIAN OR BANTU OR MALAGASY OR COMOROS)",
+    "model": "qwen2.5:3b",
+    "candidated_evaluated": 14,
+    "accepted": 7,
+    "rejected": 3
+  }
+}

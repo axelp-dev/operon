@@ -1,9 +1,9 @@
 from dataclasses import dataclass
 from pathlib import Path
 
-from src.logger import OperonLogger
 from langchain_ollama import ChatOllama
 
+from src.logger import OperonLogger
 from src.models import build_llm
 from src.profiles import load_runtime_config
 
@@ -32,6 +32,7 @@ class OperonContext:
     data_dir: Path
     context_prompt: str
     llm: ChatOllama
+    model_name: str
     log: OperonLogger
     search: SearchConfig
     snowball: SnowballConfig
@@ -47,6 +48,10 @@ class OperonContext:
     @property
     def log_path(self) -> Path:
         return self.data_dir / "operon.log"
+
+    @property
+    def runs_saves(self) -> Path:
+        return self.data_dir / "runs.json"
 
 
 def load_operon_context(profile_override: str | None = None) -> OperonContext:
@@ -84,6 +89,7 @@ def load_operon_context(profile_override: str | None = None) -> OperonContext:
         data_dir=folder,
         context_prompt=profile_cfg["prompt"]["context"],
         llm=llm,
+        model_name=global_cfg["llm"]["model"],
         log=log,
         search=search_config,
         snowball=snowball_config,

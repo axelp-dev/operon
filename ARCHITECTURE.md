@@ -24,6 +24,7 @@ Core design principles:
 │   └── <profile>
 │       ├── history.json      # Rejected articles cache (Git-tracked)
 │       ├── index.json        # Accepted articles metadata (Git-tracked)
+│       ├── runs.json         # Runs history with timestamps and runs types
 │       ├── operon.log        # Execution logs (Git-ignored)
 │       ├── pdf/              # Full-text PDFs (Git LFS)
 │       └── xml/              # Full-text JATS XML (Git LFS)
@@ -67,6 +68,7 @@ Immutable execution parameters and instantiated clients are decoupled from graph
   - `profile_name` (`str`) & `data_dir` (`Path`): Active project slug and isolated workspace directory (`data/<profile>/`), exposing `.index_path`, `.history_path`, and `.log_path`.
   - `context_prompt` (`str`): Domain-specific evaluation prompt loaded from `data/profiles/<profile>.toml`.
   - `llm` (`ChatOllama`) & `log` (`OperonLogger`): Pre-configured model client and scoped logger instances.
+  - `model_name` (`str`) : Ollama model description for `runs.json` history dump. 
   - `search` (`SearchConfig`): Holds `max_results`, `max_iter`, `min_score`, `stop_keywords`, and `seed_queries`.
   - `snowball` (`SnowballConfig`): Holds `min_score`, `min_refs`, and `max_selected`.
 

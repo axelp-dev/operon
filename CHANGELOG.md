@@ -9,6 +9,7 @@
 
 ### Added
 
+- Implement commands history logging into `data/<profile>/runs.json` for multi-commands (`search` or `snowball`) history search saving. 
 - Implement CLI interface (`main.py`) with `profile {init,list,use}` and `library {search,snowball,download,status}` subcommands.
 - Add multi-project workspace management (`src/profiles.py`) with TOML syntax validation on init, isolated `data/<profile>/` storage, and `data/.active_profile` persistence.
 - Add `OperonContext`, `SearchConfig`, and `SnowballConfig` dataclasses (`src/config.py`) injected into LangGraph nodes via `Runtime[OperonContext]`.

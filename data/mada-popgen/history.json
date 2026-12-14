@@ -1,4 +1,22 @@
 {
+  "43162591": {
+    "pmid": "43162591",
+    "pmcid": "PMC13847759",
+    "doi": "10.1016/j.isci.2026.118394",
+    "title": "Ancient mitogenomes imply a single origin and unexpected relationships among Malagasy dwarf hippopotamuses.",
+    "year": 2026,
+    "abstract": "Malagasy dwarf hippopotamuses were once part of Madagascar's diverse megafauna that went extinct during the Holocene, yet their relationships with extant African hippopotamuses as well as the timing of their colonization of Madagascar remain debated. Here, we reconstruct ancient mitochondrial genomes for 16 subfossil hippopotamus samples covering the last 3,000 years before extinction. Phylogenetic analyses place all Malagasy dwarf hippopotamuses within a monophyletic clade that is most closely related to the African common hippopotamus (<i>Hippopotamus amphibius</i>). They further suggest a single colonization of Madagascar by a divergent <i>Hippopotamus</i> lineage sometime between 4.2 and 1.0 Mya. Within Malagasy dwarf hippopotamuses, <i>Hippopotamus madagascariensis</i> from the central highlands is nested within <i>Hippopotamus lemerlei</i> populations from the southwestern coastal lowlands, rendering the latter paraphyletic. Our results highlight that the relationships between the two currently accepted species of Malagasy dwarf hippopotamuses are more complex than previously assumed.",
+    "pdf_path": null,
+    "xml_path": null,
+    "evaluation": {
+      "score": 0,
+      "keywords": [],
+      "reasoning": "The article focuses on the phylogenetics of Malagasy dwarf hippopotamuses, which is not directly related to human population genetics or the genetic origins of Madagascar. It deals with extinct megafauna rather than human migration or admixture. "
+    },
+    "references": [],
+    "refs_explored": false,
+    "status": "rejected"
+  },
   "42057160": {
     "pmid": "42057160",
     "pmcid": "PMC13281506",
@@ -155,7 +173,7 @@
     "evaluation": {
       "score": 0,
       "keywords": [],
-      "reasoning": "The article focuses on viruses infecting lemurs and rodents in Madagascar, which is not directly related to human population genetics or the genetic origins of Madagascar. The research is about the evolutionary history and diversity of viruses in island ecosystems, not human population admixture or migration patterns."
+      "reasoning": "The article focuses on viruses infecting lemurs and rodents in Madagascar, which is not directly related to human population genetics or the genetic origins of Madagascar. The research is about the evolutionary history and diversity of viruses in island ecosystems, not human admixture or migration patterns."
     },
     "references": [],
     "refs_explored": false,
@@ -233,37 +251,37 @@
     "refs_explored": false,
     "status": "rejected"
   },
-  "42013123": {
-    "pmid": "42013123",
-    "pmcid": "PMC13098969",
-    "doi": "10.1371/journal.pone.0346906",
-    "title": "Genomic analysis of putative hybrids between Potamochoerus spp. and domestic pigs from sympatric areas in West Africa and Madagascar.",
+  "42735355": {
+    "pmid": "42735355",
+    "pmcid": "PMC13574315",
+    "doi": "10.1051/parasite/2026044",
+    "title": "Colonisation history of a vector species of veterinary interest: phylogeography of Culicoides imicola (Diptera: Ceratopogonidae) in the Indian Ocean revealing low genetic structure.",
     "year": 2026,
-    "abstract": "In many rural areas of sub-Saharan Africa and Madagascar, domestic pigs (DPs, Sus scrofa domesticus) can coexist in sympatry, with species of the genus Potamochoerus spp. (P. larvatus or P. porcus). Reports of hybridization between domestic pigs and these two wild suid species are common in these areas. However, the existence and level of genetic introgression of those hybrids has never been sufficiently investigated to date to provide tangible conclusions on the occurrence of such interspecific hybridizations. The aim of our research was to investigate the genomic introgression of suspected hybrids following reported cross breeding events between DPs and P. porcus and P. larvatus in Benin and Madagascar, respectively. A total of 75 samples of individuals representing Sus scrofa domesticus (n = 32), P. larvatus (n = 7), P. porcus (n = 17) and putative hybrids (n = 19) were collected from the field and from European zoos. After filtering, 55 samples passed quality control and were retained for subsequent genotype analysis using 70K SNPs chip. The resulting genomic data was compared by principal component and admixture analysis. Our results revealed the absence of genetic introgression of Potamochoerus spp. in the selected putative hybrids. To further investigate these findings, we expanded our analyses to a global population of Sus scrofa, with the aim of identifying variations in their ancestral origins (Asian or European). These analyses revealed that the suspected hybrids from Madagascar and local DPs are derived from crosses between European and Asian DP populations, with proportions of 34% and 66%, respectively. In contrast, Beninese hybrids derived exclusively from European suids. This study provides, to our knowledge, the most comprehensive assessment to date of potential hybridization between DP and Potamochoerus spp. in sub-Saharan Africa. The great variability of local DP populations (European and Asian) may explain the presence of unique phenotypes when these distinct lineages are crossed, which may be falsely identified as hybrids between DP and Potamochoerus spp., if based on phenotypic data alone.",
+    "abstract": "Culicoides imicola (Diptera: Ceratopogonidae) is the main historical vector of livestock viruses such as bluetongue virus (BTV), Epizootic Haemorrhagic Disease virus (EHDV) and African Horse Sickness virus (AHSV), in the Afrotropical region. Despite its wide distribution across Africa, the Mediterranean basin and parts of Asia, the genetic structure and colonisation history of this species in the South-West Indian Ocean (SWIO) territories remain poorly understood. The aim of this study was to investigate how passive wind-driven dispersal and recent animal movements associated with human colonisation may have shaped the genetic structure of this vector. We used two mitochondrial markers (cytochrome oxidase 1 and cytochrome oxidase 2) and characterized genetic structure of populations from 4 territories. In addition, phylogenetic analyses were conducted with COI sequences from 11 territories bordering the Indian Ocean retrieved from GenBank database. Phylogenetic analyses on COI sequences suggest no clear lineage or genetic grouping among the 11 territories. In the SWIO, concatenated COI and COII gene analyses show significant genetic differentiation between the four territories, especially between Mauritius and Reunion where populations exhibit signs of demographic expansion. The haplotype network suggests multiple events or potential colonisation pathways, supporting the hypothesis that animal trade is the primary means of introduction from the continent or Madagascar to Mauritius and Reunion. This work serves as a basis for understanding the risk of introduction of viruses transmitted by Culicoides into the island territories of the SWIO and highlights the need to strengthen practices in animal trade in the region.",
     "pdf_path": null,
     "xml_path": null,
     "evaluation": {
       "score": 0,
       "keywords": [],
-      "reasoning": "The article focuses on hybridization between domestic pigs and wild suid species in sub-Saharan Africa and Madagascar, which is not directly related to human population genetics or the genetic origins of Madagascar. It deals with interspecific hybridization in wild and domestic animals, which is outside the scope of the research project on human A,"
+      "reasoning": "The article focuses on Culicoides imicola, which is a vector species of veterinary interest. It does not discuss human population genetics or the genetic origins of Madagascar. The research is about the genetic structure and colonisation history of a vector species in the Indian Ocean, not related to human population genomics."
     },
     "references": [],
     "refs_explored": false,
     "status": "rejected"
   },
-  "43087619": {
-    "pmid": "43087619",
-    "pmcid": "PMC13799151",
-    "doi": "10.3390/ani16223656",
-    "title": "The Origin, Dispersal, and Post-Domestication Evolution of Domestic Chickens.",
+  "43177810": {
+    "pmid": "43177810",
+    "pmcid": "PMC13862946",
+    "doi": "10.1111/mec.70680",
+    "title": "Human-Mediated Dispersal Induces a Viable Reptile Hybrid Population: Caught in the Act.",
     "year": 2026,
-    "abstract": "The origins of domestic chickens and their subsequent evolution remain debated. This review integrates genomic, zooarchaeological, direct-dating, and ancient DNA evidence to examine ancestry, domestication, dispersal, selection, and gene flow. Current genetic evidence generally favors a single domestication origin followed by dispersal. Populations related to <i>Gallus gallus spadiceus</i> in southwestern China and mainland Southeast Asia provided the principal ancestry of domestic chickens, whereas other red junglefowl subspecies and junglefowl species contributed smaller segments, mainly through introgression as domestic chickens dispersed. The clearest early archaeological evidence of chicken husbandry comes from Ban Non Wat in Thailand at approximately 1650-1250 BCE, after cereal agriculture arrived. Possibly older records from Caiyuanzi and Dadunzi in Yunnan await specimen review and direct dating. Skeletal reassessment and direct dating have revised early chicken records and dispersal chronologies across Eurasia, Africa, and the Pacific. In parts of Europe, routine consumption followed burial and other special uses. Ancient DNA from Europe shows the derived thyroid-stimulating hormone receptor (<i>TSHR</i>) allele rising from the medieval period, and modern breeding changed production traits within decades. Most sampled modern <i>G. g. spadiceus</i> carry substantial domestic ancestry; commercial ancestry has probably reached them through local chickens and may also enter directly.",
+    "abstract": "Unintentional species translocations can trigger hybridization with evolutionary and conservation consequences. The very onset of such processes has rarely been documented. The recent discovery of a novel Cryptoblepharus skink population on the oceanic island of Tromelin prompted investigation into its origins and genetic identity. Population genomic analyses reveal that this lineage arose from immediate hybridization between two otherwise vicariant species, C. bitaeniatus and C. caudatus. Both species were likely introduced in very small numbers during supply rotations of the logistics vessel Marion Dufresne in 2009, 2011, and 2019. Genomic evidence indicates the establishment of a viable, self-sustaining hybrid population characterized by near-equal ancestry proportions, strong founder effects, and genetic divergence from both parental taxa. The emergence of this independent hybrid lineage in an isolated environment offers proof-of-principle for human-mediated insular hybridization, distinct from the common scenario of an invading genome introgressing into a resident species. These findings provide a rare window into the early stages of anthropogenic processes reshaping the genomic composition of founder populations.",
     "pdf_path": null,
     "xml_path": null,
     "evaluation": {
-      "score": 2,
+      "score": 0,
       "keywords": [],
-      "reasoning": "The article discusses the origins, domestication, and evolution of chickens, which is not directly related to the genetic origins of Madagascar. While it involves human-animal interactions, it does not focus on Austronesian and Bantu admixture, Indian Ocean migrations, or human population genomics methods."
+      "reasoning": "The article focuses on a reptile hybrid population on an oceanic island, which is not directly related to human population genetics or the genetic origins of Madagascar. The research does not pertain to Austronesian and Bantu admixture, Indian Ocean migrations, or human population genomics methods."
     },
     "references": [],
     "refs_explored": false,
@@ -287,19 +305,55 @@
     "refs_explored": false,
     "status": "rejected"
   },
-  "42243658": {
-    "pmid": "42243658",
-    "pmcid": "PMC13465445",
-    "doi": "10.1186/s12864-026-13009-x",
-    "title": "Chromosome-level genome assembly of Trichiurus japonicus resolves species boundaries and evolutionary history of cutlassfishes in Northwest Pacific.",
+  "43087619": {
+    "pmid": "43087619",
+    "pmcid": "PMC13799151",
+    "doi": "10.3390/ani16223656",
+    "title": "The Origin, Dispersal, and Post-Domestication Evolution of Domestic Chickens.",
     "year": 2026,
-    "abstract": "Persistent taxonomic uncertainty has plagued the Trichiuridae family (hairtails), a group of ecologically and commercially significant fishes, a result of conflicting morphological criteria and historical misclassifications. While molecular approaches have advanced understanding their taxonomy, mitochondrial-based analyses and misapplied nomenclature have obscured species boundaries and population dynamics. Here, we integrate a chromosome-level genome assembly of Trichiurus japonicus with whole-genome resequencing of congeneric species to resolve the taxonomic ambiguity in Trichiurus. Combining phylogenomic, demographic, and population genetic analyses, we resolve taxonomic uncertainties by redefining species boundaries, reconstructing population dynamics, and identifying genomic divergence between populations. Our analyses suggest that T. japonicus and T. nanhaiensis are distinct species. Crucially, we identify a cryptic, genetically distinct lineage putatively derived from the Indian Ocean, misclassified as T. lepturus in previous studies, underscoring the impact of commercial trade on taxonomic confusion. Our analyses reveal low spatial genetic differentiation in T. japonicus across the sampled Northwest Pacific localities, consistent with weak population structure within our sampling frame. This study establishes a genomic framework of Trichiurus to resolve taxonomic conflicts in morphologically cryptic taxa and advances strategies for sustainable fisheries management under climate change.",
+    "abstract": "The origins of domestic chickens and their subsequent evolution remain debated. This review integrates genomic, zooarchaeological, direct-dating, and ancient DNA evidence to examine ancestry, domestication, dispersal, selection, and gene flow. Current genetic evidence generally favors a single domestication origin followed by dispersal. Populations related to <i>Gallus gallus spadiceus</i> in southwestern China and mainland Southeast Asia provided the principal ancestry of domestic chickens, whereas other red junglefowl subspecies and junglefowl species contributed smaller segments, mainly through introgression as domestic chickens dispersed. The clearest early archaeological evidence of chicken husbandry comes from Ban Non Wat in Thailand at approximately 1650-1250 BCE, after cereal agriculture arrived. Possibly older records from Caiyuanzi and Dadunzi in Yunnan await specimen review and direct dating. Skeletal reassessment and direct dating have revised early chicken records and dispersal chronologies across Eurasia, Africa, and the Pacific. In parts of Europe, routine consumption followed burial and other special uses. Ancient DNA from Europe shows the derived thyroid-stimulating hormone receptor (<i>TSHR</i>) allele rising from the medieval period, and modern breeding changed production traits within decades. Most sampled modern <i>G. g. spadiceus</i> carry substantial domestic ancestry; commercial ancestry has probably reached them through local chickens and may also enter directly.",
+    "pdf_path": null,
+    "xml_path": null,
+    "evaluation": {
+      "score": 2,
+      "keywords": [],
+      "reasoning": "The article discusses the origins, domestication, and evolution of chickens, which is not directly related to the genetic origins of Madagascar. While it involves human-animal interactions, it does not focus on Austronesian and Bantu admixture, Indian Ocean migrations, or human population genomics methods."
+    },
+    "references": [],
+    "refs_explored": false,
+    "status": "rejected"
+  },
+  "42883092": {
+    "pmid": "42883092",
+    "pmcid": "PMC13663511",
+    "doi": "10.3390/ani16193123",
+    "title": "Genomic Insights into Inbreeding, Population Structure, and Selection Signatures in Salem Black and Global Goat Breeds.",
+    "year": 2026,
+    "abstract": "The Salem Black goat is an indigenous Indian breed valued for its premium Black leather and high twinning rate, yet its genomic diversity and adaptive potential remain unexplored. We characterised genomic diversity, population structure, demographic history and selection signatures using whole-genome sequence data from 11 Salem Black goats (7 unrelated individuals retained after kinship filtering) analysed alongside 157 individuals from five global breeds (Red Sokoto/Maradi, Tanzania Toggenburg, Omani Jabal Akhdar, Pakistani Kachan and Madagascar Diana), yielding a final dataset of 120 unrelated animals and 36,584 autosomal SNPs. Genomic inbreeding was estimated via runs of homozygosity; population structure was assessed using principal component analysis, ADMIXTURE, phylogenetic reconstruction, and genetic differentiation. Historical effective population size was inferred, and selection signatures were identified using the de-correlated composite of multiple signals (DCMS) approach. Salem Black goats showed the highest genomic inbreeding (FROH = 0.41), lowest observed heterozygosity (9.6%), and smallest recent effective population size (Ne≈15), indicating severe recent inbreeding and genetic erosion. Population structure analyses identified Salem Black as a distinct lineage most closely related to Pakistani Kachan goats. Significant selection signals emerged only in Madagascar Diana, Omani Jabal Akhdar, and Tanzania Toggenburg goats, highlighting genes linked to heat tolerance, immunity, DNA repair, metabolism, and reproduction. These findings provide the first genomic characterization of Salem Black goats and identify their urgent conservation priority.",
     "pdf_path": null,
     "xml_path": null,
     "evaluation": {
       "score": 0,
       "keywords": [],
-      "reasoning": "The article focuses on the genome assembly and evolutionary history of cutlassfishes in the Northwest Pacific, which is not directly related to human population genetics or the genetic origins of Madagascar."
+      "reasoning": "The article focuses on the Salem Black goat breed and its genomic characteristics, but it does not discuss Madagascar or any genetic origins related to the Austronesian and Bantu admixture, Indian Ocean migrations, or human population genomics methods. The content is specific to goat genetics and does not align with the research project criteria."
+    },
+    "references": [],
+    "refs_explored": false,
+    "status": "rejected"
+  },
+  "41415321": {
+    "pmid": "41415321",
+    "pmcid": "PMC12710443",
+    "doi": "10.1002/ece3.72665",
+    "title": "Cryptic Diversity and Genetic Differentiation of Mesophotic Hydroids in the Southwestern Indian Ocean.",
+    "year": 2025,
+    "abstract": "The western Indian Ocean (WIO) is recognized as a marine biodiversity hotspot with complex oceanographic circulation resulting in limited connectivity between remote islands. This ocean region comprises several subregions of varying biodiversity, with the northern Mozambique Channel standing out as the core of this hotspot. Although the hydroids in this region are known to include cryptic species and show contrasting connectivity patterns, the mesophotic depths remain largely unexplored. The Deep Reef Refuge Hypothesis suggests that mesophotic coral ecosystems may act as refuges. However, this hypothesis is based on several prerequisites that could be affected by the presence of cryptic species. We investigated the genetic diversity and connectivity of seven hydroid species by collecting samples at euphotic and mesophotic depths around the islands of Mayotte and Reunion. Population genetic patterns were investigated using multivariate analyses and Bayesian clustering, with 8-18 microsatellite markers per species. The results revealed greater genetic diversity in Mayotte than in Reunion, even though fewer samples were collected there. This is in line with the location of the heart of the hotspot in the northern part of the WIO. In addition, all species exhibited strong genetic differentiation between samples from the two islands, supporting the \"one island, one species\" hypothesis previously proposed for hydroids in the region. However, contrasting values were obtained among depths depending on the species and the island, demonstrating the importance of a multi-species approach. The inclusion of mesophotic samples from the <i>Taxella eximia/gracilicaulis</i> and <i>Macrorhynchia phoenicea</i> species complexes provides new insights into the true biodiversity of these genera, revealing additional cryptic species and putative hybridization. Furthermore, the genetic connectivity estimation performed here among depths highlights several species that could be evaluated in terms of the vertical connectivity prerequisite of the Deep Reef Refuge Hypothesis in Mayotte and Reunion.",
+    "pdf_path": null,
+    "xml_path": null,
+    "evaluation": {
+      "score": 0,
+      "keywords": [],
+      "reasoning": "The article focuses on hydroids in the southwestern Indian Ocean, which are marine organisms. It does not discuss human population genetics or the genetic origins of Madagascar."
     },
     "references": [],
     "refs_explored": false,
@@ -317,7 +371,7 @@
     "evaluation": {
       "score": 0,
       "keywords": [],
-      "reasoning": "The article focuses on coral genetics and does not relate to human population genetics or the genetic origins of Madagascar."
+      "reasoning": "The article focuses on coral genetics and does not relate to human population genetics or Madagascar. It is about reef-building coral species in the Western Indian Ocean."
     },
     "references": [],
     "refs_explored": false,
@@ -341,253 +395,91 @@
     "refs_explored": false,
     "status": "rejected"
   },
-  "41917820": {
-    "pmid": "41917820",
-    "pmcid": "PMC13063843",
-    "doi": "10.1186/s12864-026-12794-9",
-    "title": "Chromosome-level genome assembly of the common tenrec, Tenrec ecaudatus (Schreber, 1778), a new model for early placental mammal evolution.",
+  "42243658": {
+    "pmid": "42243658",
+    "pmcid": "PMC13465445",
+    "doi": "10.1186/s12864-026-13009-x",
+    "title": "Chromosome-level genome assembly of Trichiurus japonicus resolves species boundaries and evolutionary history of cutlassfishes in Northwest Pacific.",
     "year": 2026,
-    "abstract": "BACKGROUND: Our understanding of many biological aspects of early placental mammals is still very limited. Due to the paucity of the fossil record, attention is often turned to those extant organisms that share plesiomorphic characters in order to gain insights into the evolutionary history of mammals. Afrotheria is one of the four major clades of placental mammals, accounting for around a third of all mammalian orders, and encompasses a wide array of differently adapted species. Within Afrotheria, tenrecs are a more species-rich group of small mammals native to the island of Madagascar that display several special traits resembling those hypothesized on early placentals regarding reproductive strategies, thermoregulation and growth metabolism. Despite this, tenrecs remain heavily understudied in many aspects. Genomic information for this group of mammals is scarce and not up to modern quality standards. RESULTS: We present here the complete, chromosome-scale reference genome and annotation of the common tenrec, Tenrec ecaudatus. To put this new resource to use, we conducted a phylogenetic reconstruction and divergence time estimation for Afrotheria using all the available genomic resources for afrotherian mammals. This analysis recovered the phylogenetic order containing hyraxes as a sister group to elephants and a younger molecular divergence of tenrecs than previously estimated. Added to this, our comparative chromosome-synteny analyses showed significant rearrangements within afrotherians, especially on the clade shared by tenrecs, elephant-shews and the aardvark (Afroinsectiphilia). CONCLUSION: This newly produced high-quality genome assembly proves to be a valuable resource to complement our genomic understanding of Afrotheria, allowing for insights into chromosome evolution, time of molecular divergence and phylogenetic reconstruction. This establishes a basis for further studies to utilize this resource to further pursue evolutionary questions regarding tenrecs adaptations and comparative analyses within Afrotheria.",
+    "abstract": "Persistent taxonomic uncertainty has plagued the Trichiuridae family (hairtails), a group of ecologically and commercially significant fishes, a result of conflicting morphological criteria and historical misclassifications. While molecular approaches have advanced understanding their taxonomy, mitochondrial-based analyses and misapplied nomenclature have obscured species boundaries and population dynamics. Here, we integrate a chromosome-level genome assembly of Trichiurus japonicus with whole-genome resequencing of congeneric species to resolve the taxonomic ambiguity in Trichiurus. Combining phylogenomic, demographic, and population genetic analyses, we resolve taxonomic uncertainties by redefining species boundaries, reconstructing population dynamics, and identifying genomic divergence between populations. Our analyses suggest that T. japonicus and T. nanhaiensis are distinct species. Crucially, we identify a cryptic, genetically distinct lineage putatively derived from the Indian Ocean, misclassified as T. lepturus in previous studies, underscoring the impact of commercial trade on taxonomic confusion. Our analyses reveal low spatial genetic differentiation in T. japonicus across the sampled Northwest Pacific localities, consistent with weak population structure within our sampling frame. This study establishes a genomic framework of Trichiurus to resolve taxonomic conflicts in morphologically cryptic taxa and advances strategies for sustainable fisheries management under climate change.",
     "pdf_path": null,
     "xml_path": null,
     "evaluation": {
       "score": 0,
       "keywords": [],
-      "reasoning": "The article focuses on the chromosome-level genome assembly of the common tenrec, which is a non-human organism. The content is not relevant to human population genetics or the genetic origins of Madagascar."
+      "reasoning": "The article focuses on the genome assembly and evolutionary history of cutlassfishes in the Northwest Pacific, which is not directly related to human population genetics or the genetic origins of Madagascar."
     },
     "references": [],
     "refs_explored": false,
     "status": "rejected"
   },
-  "42906138": {
-    "pmid": "42906138",
-    "pmcid": "PMC13739497",
-    "doi": "10.1093/molbev/msag264",
-    "title": "Recent geographic dispersal and environmental adaptation of indica rice.",
+  "43169652": {
+    "pmid": "43169652",
+    "pmcid": "PMC13853272",
+    "doi": "10.3897/compcytogen.20.212353",
+    "title": "Establishment of primary cell culture and karyotype description of the critically endangered Spider Tortoise &lt;i&gt;Pyxis arachnoides arachnoides&lt;/i&gt; Bell, 1827 (Reptilia, Testudinidae).",
     "year": 2026,
-    "abstract": "Rice (Oryza sativa), one of the key domesticated cereal crops, is comprised of several subspecies or variety groups. A major variety group, O. sativa var. indica, was domesticated in the Indian subcontinent ∼4,500 years ago via introgression of domestication alleles from var. japonica and today represents the predominant rice that is grown worldwide, particularly in tropical and subtropical regions in Asia. Using genome data from 957 indica landraces, including 194 newly re-sequenced cultivars and 38 herbarium specimens collected over the last 167 years, we reconstruct how indica rice moved from the Indian subcontinent to other parts of Asia. Unlike japonica rice, indica rice seems to have dispersed relatively recently (within the last 2,500 years) to China, mainland and island Southeast (SE) Asia. Interestingly, we find that the island SE Asia indica rice landraces show gene flow with island SE Asian japonica landraces. We also find significant gene-environment associations of indica rice with local climatic and edaphic variables that may be linked with local adaptation and possible cultural selection for grain quality traits.",
+    "abstract": "With the rapid loss of biodiversity, interest in cryobanks has increased as a complementary strategy for conservation. The Madagascar Spider Tortoise, <i>Pyxis arachnoides</i> Bell, 1827, is a critically endangered species endemic to south-western Madagascar and is taxonomically divided into three subspecies. The species faces population decline and habitat fragmentation mainly due to anthropogenic actions. Here we describe an optimized protocol to establish primary cell cultures from Madagascar Spider Tortoise that can potentially be transferred to other species of turtles and tortoises. Furthermore, we describe for the first time the karyotype of this species which shows 2n = 52 with 28 macrochromosomes (being 18 biarmed and 10 uniarmed), and 24 microchromosomes. C-banding showed subtle heterochromatic patterns in the pericentromeric region of the chromosomes and Silver-staining revealed a single pair of active nucleolus organizer regions (NORs). Fluorescent <i>in situ</i> hybridization (FISH) using telomeric probe showed signals exclusively at the terminal region of the chromosomes. We stress the importance of cytogenetics as the karyotype is still unknown for many species. We reiterate that cell culture species-specific protocols still need to be developed for non-model species. The <i>Pyxis arachnoides</i> cells were successfully cryopreserved and can provide a valuable supply for omics and chromosome evolution studies and could be a source for somatic cell nuclear transfer (SCNT), induced pluripotent stem cells (iPSC) and other conservation strategies.",
     "pdf_path": null,
     "xml_path": null,
     "evaluation": {
       "score": 0,
       "keywords": [],
-      "reasoning": "The article focuses on indica rice and its domestication and dispersal, which is not directly related to human population genetics or the genetic origins of Madagascar. It discusses the geographical spread and environmental adaptation of rice, not human ancestry or admixture in Madagascar."
+      "reasoning": "The article focuses on the establishment of primary cell culture and karyotype description of the critically endangered Madagascar Spider Tortoise, which is not directly related to human population genetics or the genetic origins of Madagascar. The content is about conservation biology and cytogenetics rather than human population genomics."
     },
     "references": [],
     "refs_explored": false,
     "status": "rejected"
   },
-  "42718912": {
-    "pmid": "42718912",
-    "pmcid": "PMC13553554",
-    "doi": "10.1002/ece3.74336",
-    "title": "Fine-Scale Population Genomics Reveals Genetic Differentiation in the Brooding Amphipod &lt;i&gt;Cheirimedon femoratus&lt;/i&gt; Across the South Shetland Islands, Antarctica.",
+  "42426176": {
+    "pmid": "42426176",
+    "pmcid": "PMC13724720",
+    "doi": "10.1038/s42003-026-10607-z",
+    "title": "Global population structure in MAST-4 unicellular marine predators.",
     "year": 2026,
-    "abstract": "Antarctic marine ecosystems are sensitive to environmental change, and impacts on processes such as population connectivity will play a fundamental role in future population dynamics and persistence, affecting short-term demography and long-term evolution. We investigated the population genomics of the common benthic brooding Antarctic amphipod <i>Cheirimedon femoratus</i> (Pfeffer, 1888), using 8837 high-quality single-nucleotide polymorphisms (SNPs) from 87 individuals collected at 4 sites in the South Shetland Islands, separated by up to 200 km: Deception Island, King George Island, Livingston Island, and Snow Island. While Admixture, <i>F</i> <sub>ST</sub>, principal component analysis (PCA), and demographic (Ne) analyses revealed a generally weak population genetic structure, Livingston Island emerged as a distinct population, especially compared to King George Island. All populations showed a heterozygote deficit with positive inbreeding coefficients (<i>F</i> <sub>IS</sub>), particularly high in the Snow Island population (~0.55). Tajima's <i>D</i> test suggested overall neutral evolution, although slight variation was observed among sites. Despite the limited dispersal potential of this brooding species, the observed connectivity may be maintained through passive dispersal, likely via floating macroalgae or ice-rafted debris, facilitated by prevailing regional ocean currents. This may enhance the population resilience of Antarctic benthic communities under environmental change, including regional warming and shifts in ocean circulation, compared to more isolated populations. Our findings underscore the complex interplay between passive connectivity and fine-scale differentiation in shaping Antarctic benthic invertebrate diversity.",
+    "abstract": "Marine heterotrophic flagellates (HFs) are key unicellular predators in marine food webs. Understanding their diversity and distributions is crucial for comprehending ocean ecosystems. MAST-4, an uncultured clade of Marine Stramenopiles, comprises a key group of bacterivorous heterotrophic flagellates (HFs) in the ocean microbiome. While we know that temperature is a major driver of MAST-4's biogeography, the population structure of MAST-4 species remains poorly known, limiting our ability to understand their ecology and adaptations. Here, we investigate the global population diversity and structure of MAST-4 species A, B, C, and E using metagenomics and single-cell genomics data from the Tara Oceans expedition. We find substantial population divergence in MAST-4A and C, with lower divergence in species B and E. Temperature and salinity are the primary factors structuring these populations. Analyses of positively selected genes reveal genomic regions likely involved in population adaptation to different environments. Our findings enhance the understanding of the population diversity and structure of these critical unicellular predators, providing insights into their ecological roles and adaptations in the global ocean. They also contribute to our general understanding of microbial populations, a largely unexplored dimension of biodiversity that plays a crucial role in grasping the impacts of global change.",
     "pdf_path": null,
     "xml_path": null,
     "evaluation": {
       "score": 0,
       "keywords": [],
-      "reasoning": "The article focuses on the population genomics of a marine amphipod in Antarctica, which is not directly related to human population genetics or the genetic origins of Madagascar. It does not discuss Austronesian and Bantu admixture, Indian Ocean migrations, or human population genomics methods."
+      "reasoning": "The article focuses on unicellular marine predators (HFs) rather than human populations, specifically those of Madagascar. The research is about population structure in MAST-4, which is not relevant to the genetic origins of Madagascar's population."
     },
     "references": [],
     "refs_explored": false,
     "status": "rejected"
   },
-  "43108975": {
-    "pmid": "43108975",
-    "pmcid": "PMC13816440",
-    "doi": "10.1002/ece3.74442",
-    "title": "Range-Wide Phylogeographic Analyses of Leopards (&lt;i&gt;Panthera pardus&lt;/i&gt;) Reveal African Mito-Nuclear Discordance and Previously Unrecognized Diversity.",
+  "42805266": {
+    "pmid": "42805266",
+    "pmcid": "PMC13659752",
+    "doi": "10.1016/j.virusres.2026.199810",
+    "title": "Ecology and evolutionary dynamics of the A-strain maize streak virus and the decade-long strategies targeting streak-resistant maize.",
     "year": 2026,
-    "abstract": "Leopards, as the most widely distributed felids, remain phylogeographically understudied due to sampling gaps across their vast range distribution. In this study, we assembled the most comprehensive genomic dataset to date, spanning all eight subspecies (<i>n</i> = 197 from archival tissues, field collections and published data). Mitochondrial genomes (16,724 bp) resolve seven described and recognized Asian subspecies plus three African haplogroups (West, Central and South), while nuclear genomes reveal admixtures with weak structure (<i>F</i> <sub>ST</sub> < 0.05), highlighting 40%-75% of mito-nuclear discordance likely driven by Incomplete Lineage Sorting (ILS). Moreover, we identify in Africa a Congo Basin diversity hotspot (Par II) and three sub-Saharan lineages (Par I, II and III). These data can be further used as a genomic reference baseline, enabling forensics to trace the origin of illegal trade of leopard body parts seizures (e.g., for the west African haplogroup). This is critical as leopards face 70% historical range loss and escalating CITES Appendix I seizures. Thus, resolving marker-type discrepancies is essential for effective conservation action plans, particularly when facing ongoing species decline.",
+    "abstract": "The A-strain maize streak virus (MSV-A; genus Mastrevirus, family Geminiviridae) is a single-stranded DNA (ssDNA) virus that severely constrains the production of maize in sub-Saharan Africa and other places where its insect vectors thrive. In this review, we discuss the ecology- and genomics-driven evolution of this economically important virus and strategies targeting streak resistance in maize. Evolution of MSV-A is largely driven by the interplay of mutation, recombination and selective forces that may sustain fitness and result in host adaptation. In the last decade, research efforts, including fine-mapping of quantitative trait loci (QTL), gene pyramiding, clustered regularly interspaced short palindromic repeats (CRISPR) techniques, microRNA gene silencing and farming practices, have had key roles in creating maize genotypes that are resistant to streak diseases caused by MSV-A and other plant-infecting viruses. However, these techniques may also foster the rapid emergence of editing-resistant variants, requiring more thorough and rigorous validations for desired results. We propose a five-cardinal agenda for future research covering layered surveillance-supported host resistance, evolutionary surveillance, agro-ecological alignment of breeding, escape-aware editing stewardship and policy harmonisation. Moreover, the in-depth understanding of the interplay between pathogens, hosts, and biotic interventions for breeding resistance is central to achieving crop improvement, agricultural productivity, and food security.",
     "pdf_path": null,
     "xml_path": null,
     "evaluation": {
       "score": 0,
       "keywords": [],
-      "reasoning": "The article focuses on leopards and their phylogeography, which is not directly related to human population genetics or the genetic origins of Madagascar. It deals with felid taxonomy and conservation, which are unrelated to the research project on human population genetics and Madagascar's genetic history."
+      "reasoning": "The article focuses on the A-strain maize streak virus and strategies targeting streak-resistant maize, which is not directly related to human population genetics or the genetic origins of Madagascar. It is about plant virology and agricultural practices."
     },
     "references": [],
     "refs_explored": false,
     "status": "rejected"
   },
-  "42564674": {
-    "pmid": "42564674",
-    "pmcid": "PMC13444292",
-    "doi": "10.4314/ahs.v26i2.7",
-    "title": "ß-Globin gene cluster haplotypes in Moroccan sickle cell disease patients: diversity pilot study.",
-    "year": 2026,
-    "abstract": "<h4>Background</h4>Sickle cell disease (SCD) is the most common inherited blood disorder worldwide. Although monogenic, it presents substantial clinical heterogeneity influenced by genetic modifiers, including haplotypes and fetal hemoglobin (HbF) levels.<h4>Objectives</h4>This pilot cross-sectional study aimed to characterize, for the first time, the βS gene haplotype distribution among Moroccan patients with sickle cell anemia and evaluate its impact on hematological parameters, particularly HbF levels.<h4>Methods</h4>Eight polymorphic sites within the β-globin gene cluster were analyzed using PCR-RFLP in 334 chromosomes from SCD patients in northern Morocco. Associations between haplotypes and HbF levels were evaluated.<h4>Results</h4>PCR RFLP showed that the Benin haplotype was the most common (61.1%), followed by Bantu (14.1%), Atypical A1 (11.7%), Senegal (10.5%), and Arab-Indian (2.7%). The most frequent genotypes were Ben/Ben (41.3%), Ben/CAR (15%), and Ben/Sen (10.2%). HbF levels varied significantly across haplotypes (p < 0.005), with Senegal and Arab-Indian showing the highest levels and Benin and Bantu the lowest.<h4>Conclusions</h4>This study highlights both the genetic and anthropological diversity of SCD in Morocco, likely reflecting historical African gene flow. Haplotype profiling enhances understanding of genotype-phenotype correlations, offering valuable insights for prognosis and individualized care strategies to improve patients' outcomes.",
-    "pdf_path": null,
-    "xml_path": null,
-    "evaluation": {
-      "score": 0,
-      "keywords": [],
-      "reasoning": "The article focuses on sickle cell disease in Moroccan patients and does not relate to human population genetics, genetic origins of Madagascar, or the specific admixture or migration patterns of interest in the research project."
-    },
-    "references": [],
-    "refs_explored": false,
-    "status": "rejected"
-  },
-  "40937283": {
-    "pmid": "40937283",
-    "pmcid": "PMC12421329",
-    "doi": "10.1098/rsos.250633",
-    "title": "Insights into the mitochondrial DNA genetic diversity and affinities of village chickens from the Sulu Archipelago, Philippines.",
+  "40476290": {
+    "pmid": "40476290",
+    "pmcid": "PMC12143119",
+    "doi": "10.2807/1560-7917.es.2025.30.22.2500344",
+    "title": "Genomic insights into the re-emergence of chikungunya virus on Réunion Island, France, 2024 to 2025.",
     "year": 2025,
-    "abstract": "The Sulu archipelago in the Philippines witnessed significant human migration from prehistoric to subrecent periods, resulting in a tapestry of cultures, languages, and genes. However, many details remain unclear. Archaeological evidence shows that human populations traversing within and between regions in Island Southeast Asia (ISEA) and the Pacific brought a variety of domestic animals, including dogs, pigs, chickens, and commensal Pacific rats. Recent insights into the ancient movements of these species suggest that they have different origins and arrival times. Here, we leveraged chickens as a tool to investigate human interactions in the Sulu archipelago. We sequenced a 764-base pair fragment of the mitochondrial DNA control region to examine the genetic diversity and structure of 254 village chickens from the Sulu archipelago. Combined with comparable datasets from other islands of ISEA and the Pacific, our data reveal a higher maternal genetic affinity of chickens from the Sulu Archipelago with those from adjacent Indonesian islands than with chickens from the rest of the Philippines. This observation points to long-standing regional interactions between the Sulu archipelago and Indonesia. Furthermore, core haplogroup D lineages, which characterise ancient Pacific chickens, are not found in the Sulu archipelago, but are present elsewhere in the Philippines.",
+    "abstract": "Chikungunya virus re-emerged on Réunion Island in August 2024, 18 years after a first major outbreak. Analysis of 173 genomes from the current epidemic reveals a monophyletic clade with mutations linked to adaptation to <i>Aedes albopictus</i> mosquitoes, including E1-A226V. Bayesian inference suggests only brief cryptic circulation before detection. The same lineage was also detected on Mayotte Island in March 2025. Continued spread and confirmed travel-related cases in mainland France and globally highlight the risk of wider regional and international dissemination.",
     "pdf_path": null,
     "xml_path": null,
     "evaluation": {
       "score": 0,
       "keywords": [],
-      "reasoning": "The article focuses on village chickens in the Sulu Archipelago, Philippines, and does not discuss human population genetics or the genetic origins of Madagascar. It is about domestic animals and their genetic diversity, which is not relevant to the research project on human population genetics and Madagascar."
-    },
-    "references": [],
-    "refs_explored": false,
-    "status": "rejected"
-  },
-  "41693683": {
-    "pmid": "41693683",
-    "pmcid": "PMC12962409",
-    "doi": "10.4103/aian.aian_426_25",
-    "title": "Mitochondrial DNA Haplogroups and Age at Onset of Spinocerebellar Ataxia Type 2: A Study in Indian Patients.",
-    "year": 2026,
-    "abstract": "<h4>Background and objectives</h4>Spinocerebellar ataxia type 2 (SCA2) is caused by cytosine-adenine-guanine (CAG) nucleotide repeat expansion in the ATXN2 gene. Mitochondrial DNA (mtDNA) haplogroups may have an influence on the disease presentation of SCA2.<h4>Methods</h4>A total of 217 SCA2 patients were subjected to D-loop region sequencing for inferring mitochondrial haplogroups (mt-haplogroups). The association of age of onset (AO) and mt-haplogroup was assessed using the analysis of covariance (ANCOVA) method.<h4>Results</h4>The major haplogroups found in SCA2 patients were H (24.9%), L (6.5%), U (17.1%), W (1.8%), M (24.9%), G (0.5%), A (2.3%), N (6.0%), J (0.9%), I (1.4%), T (2.8%), R (3.2%), D (0.9%), C (0.5%), K (0.9%), P (3.2%), and S (2.3%). AO was significantly different at the same expanded CAG repeats in SCA2 patients, showing the role of other genetic factors in the AO modifiers. The ANCOVA model revealed a significant effect of mtDNA haplogroup on AO ( P = 0.005), with variations in haplogroups adjusted for CAG repeat length. Post-hoc analyses further confirmed that haplogroup T ( P = 0.004) and haplogroup M ( P = 0.01) were significantly associated with AO compared to other haplogroups. Specifically, haplogroup M was linked to an early AO, while haplogroup T was associated with a late AO.<h4>Conclusions</h4>The study suggests an association between mt-halogroups and AO in SCA2, independent of CAG repeat length, with haplogroups T and M emerging as potential modifiers that may modulate disease progression. Further research is needed to explore the mechanisms behind these associations and validate the findings in larger cohorts.",
-    "pdf_path": null,
-    "xml_path": null,
-    "evaluation": {
-      "score": 0,
-      "keywords": [],
-      "reasoning": "The article focuses on mitochondrial DNA haplogroups and their influence on the age of onset of spinocerebellar ataxia type 2 (SCA2) in Indian patients. While it is relevant to human genetics, it does not directly address human population genetics or the genetic origins of Madagascar. The research is specific to SCA2 and does not relate to Austrone"
-    },
-    "references": [],
-    "refs_explored": false,
-    "status": "rejected"
-  },
-  "42495175": {
-    "pmid": "42495175",
-    "pmcid": "PMC13392683",
-    "doi": "10.18699/vjgb-26-70",
-    "title": "Evolution of the species Ovis aries.",
-    "year": 2026,
-    "abstract": "The sheep was one of the first domesticated animals in Neolithic Southwest Eurasia. The presented study suggests that the domestication of sheep occurred on the Anatolian plateau, to the northwest of the commonly accepted boundaries of the Fertile Crescent, rather than within it. However, many aspects of the domestication process (the specific place, time, and history after domestication) have remained not fully understood. The review examines in detail the complex origin, traces the primary role of the Asian mouflon (Ovis gmelini) as an ancestor, and also discusses controversial aspects of the contribution of other wild Ovis species. It reveals the history of the introduction and migration of sheep in the world, and summarizes the current scientific understanding of the phylogenetic relationships between populations of wild mouflons and domestic sheep (Ovis aries). A multifaceted process of domestication is considered, and the proposed evolutionary mechanisms are discussed, such as the domestication syndrome and hypotheses about thyroid hormones, as well as the human-mediated selection of key phenotypic traits. The article analyzes the results obtained using various genetic markers, including mitochondrial DNA haplogroups. Phylogenetic analysis using mitochondrial DNA has been successfully applied to identify the phylogeographic patterns and divergence times, from the early Neolithic to the Middle Ages, of sheep migration from the domestication center to Asia, Europe, and Africa. Domesticated sheep, having survived and endured extreme climate changes that occurred in the last post-glacial period, became the ancestors of modern local sheep breeds. Starting from the seventh millennium BC, domesticated sheep were brought to the Caucasus, Central Asia, and Europe. The spread of sheep in Asia began from the Middle East to the Mongolian Plateau and the Indian subcontinent, then to the north and southwest of China. In Russia, the territory of which covers a significant part of Eurasia, a unique breed diversity of sheep has been developed, with haplogroup B typical for breeds of the European-type origin (western geographic regions), and haplogroup A of the Asian-type sheep (eastern geographic regions).",
-    "pdf_path": null,
-    "xml_path": null,
-    "evaluation": {
-      "score": 0,
-      "keywords": [],
-      "reasoning": "The article focuses on the domestication and evolution of sheep, which is not directly related to human population genetics or the genetic origins of Madagascar. It discusses the history and migration of sheep, but does not address human admixture or genetic origins in Madagascar."
-    },
-    "references": [],
-    "refs_explored": false,
-    "status": "rejected"
-  },
-  "39180123": {
-    "pmid": "39180123",
-    "pmcid": "PMC11344347",
-    "doi": "10.1186/s12985-024-02471-2",
-    "title": "Detection, characterization, and phylogenetic analysis of novel astroviruses from endemic Malagasy fruit bats.",
-    "year": 2024,
-    "abstract": "Bats (order: Chiroptera) are known to host a diverse range of viruses, some of which present a human public health risk. Thorough viral surveillance is therefore essential to predict and potentially mitigate zoonotic spillover. Astroviruses (family: Astroviridae) are an understudied group of viruses with a growing amount of indirect evidence for zoonotic transfer. Astroviruses have been detected in bats with significant prevalence and diversity, suggesting that bats may act as important astrovirus hosts. Most astrovirus surveillance in wild bat hosts has, to date, been restricted to single-gene PCR detection and concomitant Sanger sequencing; additionally, many bat species and many geographic regions have not yet been surveyed for astroviruses at all. Here, we use metagenomic Next Generation Sequencing (mNGS) to detect astroviruses in three species of Madagascar fruit bats, Eidolon dupreanum, Pteropus rufus, and Rousettus madagascariensis. We detect numerous partial sequences from all three species and one near-full length astrovirus sequence from Rousettus madagascariensis, which we use to characterize the evolutionary history of astroviruses both within bats and the broader mammalian clade, Mamastrovirus. Taken together, applications of mNGS implicate bats as important astrovirus hosts and demonstrate novel patterns of bat astrovirus evolutionary history, particularly in the Southwest Indian Ocean region.",
-    "pdf_path": null,
-    "xml_path": null,
-    "evaluation": {
-      "score": 0,
-      "keywords": [],
-      "reasoning": "The article focuses on astroviruses in Malagasy fruit bats, which is not directly related to human population genetics or the genetic origins of Madagascar. It is about wildlife viruses and does not address human admixture or migration patterns."
-    },
-    "references": [],
-    "refs_explored": false,
-    "status": "rejected"
-  },
-  "41954992": {
-    "pmid": "41954992",
-    "pmcid": "PMC13065334",
-    "doi": "10.1099/mgen.0.001681",
-    "title": "Host-anellovirus interactions in an island ecosystem: non-human primates and rodents in Madagascar harbour diverse, rich anellovirus populations.",
-    "year": 2026,
-    "abstract": "Anelloviruses are circular, negative-sense single-stranded DNA viruses that have remarkable diversity and ubiquity across mammals. However, few studies have attempted to determine anellovirus diversity and dynamics across a biodiverse landscape. Madagascar offers a unique opportunity to study anellovirus diversity, with speciose, endemic mammalian lineages that have evolved in geographic isolation for millions of years. These endemic animals frequently interact with more recently introduced populations of non-native small mammals. From oral swab samples taken from natural populations of lemurs, rodents and shrews in the Manombo Special Reserve and surrounding area in southeastern Madagascar, we determined the complete genomes of anelloviruses from black rats (<i>n</i>=647 genomes), Webb's tufted-tailed rats (<i>n</i>=2), mouse lemurs (<i>n</i>=4), a woolly lemur (<i>n</i>=1) and a house shrew (<i>n</i>=3). We observed distinct anellovirus lineages in the endemic lemurs and tufted-tailed rats, which we infer to be the result of their long-term geographic isolation in Madagascar. Lemur-infecting anelloviruses, in particular, do not cluster with other primate-infecting anelloviruses. In contrast, anellovirus diversity in widespread, non-native rodents (i.e. black rats) was similar to that of closely related, globally dispersed rodent species, concordant with their later introduction to Madagascar. With our large anellovirus dataset from black rats, we examined anellovirus alpha- and beta-diversity and viral co-occurrence networks. Black rat anellovirus populations showed high intra-individual variation, but the overall pool of circulating anelloviruses was consistent across age classes and sexes. Adult relative to juvenile/subadult black rats harboured richer anellovirus populations and were more connected within the co-occurrence network. Proximity between individuals and greater intra-individual viral diversity were also linked to more virus-sharing between black rats.",
-    "pdf_path": null,
-    "xml_path": null,
-    "evaluation": {
-      "score": 0,
-      "keywords": [],
-      "reasoning": "The article focuses on anellovirus diversity and dynamics in non-human primates and rodents in Madagascar, which is not directly related to human population genetics or the genetic origins of Madagascar. It is about the ecology and diversity of viruses in wildlife populations."
-    },
-    "references": [],
-    "refs_explored": false,
-    "status": "rejected"
-  },
-  "38935608": {
-    "pmid": "38935608",
-    "pmcid": "PMC11210753",
-    "doi": "10.1371/journal.pntd.0012252",
-    "title": "Review of genotyping methods for Yersinia pestis in Madagascar.",
-    "year": 2024,
-    "abstract": "<h4>Background</h4>Plague, a zoonotic disease caused by Yersinia pestis, was responsible for 3 historical human pandemics that killed millions of people. It remains endemic in rodent populations in Africa, Asia, North America, and South America but human plague is rare in most of these locations. However, human plague is still highly prevalent in Madagascar, which typically records a significant part of all annual global cases. This has afforded an opportunity to study contemporary human plague in detail using various typing methods for Y. pestis.<h4>Aim</h4>This review aims to summarize the methods that have been used to type Y. pestis in Madagascar along with the major discoveries that have been made using these approaches.<h4>Methods</h4>Pubmed and Google Scholar were used to search for the keywords: \"typing Yersinia pestis Madagascar,\" \"evolution Yersinia pestis Madagascar,\" and \"diversity Yersinia pestis Madagascar.\" Eleven publications were relevant to our topic and further information was retrieved from references cited in those publications.<h4>Results</h4>The history of Y. pestis typing in Madagascar can be divided in 2 periods: the pre-genomics and genomics eras. During the pre-genomics era, ribotyping, direct observation of plasmid content and plasmid restriction fragment length polymorphisms (RFLP) were employed but only revealed a limited amount of diversity among Malagasy Y. pestis strains. Extensive diversity only started to be revealed in the genomics era with the use of clustered regularly interspaced palindromic repeats (CRISPR), multiple-locus variable number tandem repeats (VNTR) analysis (MLVA), and single-nucleotide polymorphisms (SNPs) discovered from whole genome sequences. These higher-resolution genotyping methods have made it possible to highlight the distribution and persistence of genotypes in the different plague foci of Madagascar (Mahajanga and the Central and Northern Highlands) by genotyping strains from the same locations across years, to detect transfers between foci, to date the emergence of genotypes, and even to document the transmission of antimicrobial resistant (AMR) strains during a pneumonic plague outbreak. Despite these discoveries, there still remain topics that deserve to be explored, such as the contribution of horizontal gene transfer to the evolution of Malagasy Y. pestis strains and the evolutionary history of Y. pestis in Madagascar.<h4>Conclusions</h4>Genotyping of Y. pestis has yielded important insights on plague in Madagascar, particularly since the advent of whole-genome sequencing (WGS). These include a better understanding of plague persistence in the environment, antimicrobial AMR and multi-drug resistance in Y. pestis, and the person-to-person spread of pneumonic plague. Considering that human plague is still a significant public health threat in Madagascar, these insights can be useful for controlling and preventing human plague in Madagascar and elsewhere, and also are relevant for understanding the historical pandemics and the possible use of Y. pestis as a biological weapon.",
-    "pdf_path": null,
-    "xml_path": null,
-    "evaluation": {
-      "score": 0,
-      "keywords": [],
-      "reasoning": "The article focuses on genotyping methods for Yersinia pestis in Madagascar, which is not directly related to human population genetics or the genetic origins of Madagascar. It is about the study of a specific pathogen in Madagascar rather than human ancestry or migration patterns."
-    },
-    "references": [],
-    "refs_explored": false,
-    "status": "rejected"
-  },
-  "42490450": {
-    "pmid": "42490450",
-    "pmcid": "PMC13394461",
-    "doi": "10.1126/sciadv.aee1788",
-    "title": "Emergent patterns of island biodiversity in the Anthropocene.",
-    "year": 2026,
-    "abstract": "Islands have long been foundational to the development of ecological and evolutionary theory, serving as model systems for studying patterns of biodiversity. However, pervasive anthropogenic impacts-particularly species extinctions and introductions-have substantially altered island ecosystems, complicating inferences drawn from contemporary data. Here, we review how these human-driven changes have reshaped key biodiversity patterns on islands, including patterns of species richness, community composition, evolution, and species interactions. We show that many current ecological and evolutionary patterns observed on islands reflect not just natural processes but also a legacy of human-induced change spanning millennia. Approaches that better incorporate paleoecological evidence, along with improved island biodiversity databases and modeling techniques, can help better reconstruct prehuman biodiversity baselines on islands.",
-    "pdf_path": null,
-    "xml_path": null,
-    "evaluation": {
-      "score": 0,
-      "keywords": [],
-      "reasoning": "The article focuses on biodiversity patterns on islands and the impact of human activities, but it does not directly relate to human population genetics or the genetic origins of Madagascar. It is more about ecological and evolutionary theory on islands."
-    },
-    "references": [],
-    "refs_explored": false,
-    "status": "rejected"
-  },
-  "36833307": {
-    "pmid": "36833307",
-    "pmcid": "PMC9957147",
-    "doi": "10.3390/genes14020381",
-    "title": "Aliens on Boats? The Eastern and Western Expansion of the African House Gecko.",
-    "year": 2023,
-    "abstract": "Invasive species disrupt relations between endemics and their ecosystem and are an increasing biodiversity conservation problem. The <i>Hemidactylus</i> genus comprises the most successful invasive reptile species, including the worldwide-distributed <i>Hemidactylus mabouia</i>. In this study, we used 12S and ND2 sequences to taxonomically identify and tentatively determine the diversity and origin of these invaders in Cabo Verde while also clarifying this for several Western Indian Ocean (WIO) populations. By comparing our sequences to recently published ones, we showed, for the first time, that Cabo Verde individuals belong to the <i>H. mabouia sensu stricto</i> lineage and that both of its sublineages (a and b) occur there. Both haplotypes are also in Madeira, which indicates a connection between these archipelagos, possibly related to the past Portuguese trading routes. Across the WIO, results clarified the identity of many island and coastal populations, showing that this likely invasive <i>H. mabouia</i> lineage is widespread in the region, including northern Madagascar, with important conservation implications. Colonisation origins were difficult to access due to the wide geographical spread of these haplotypes; thus, several possible scenarios were outlined. The introduction of this species throughout western and eastern Africa may threaten endemic taxa and needs to be closely monitored.",
-    "pdf_path": null,
-    "xml_path": null,
-    "evaluation": {
-      "score": 0,
-      "keywords": [],
-      "reasoning": "The article focuses on the invasive species of African House Gecko (Hemidactylus) and does not relate to human population genetics or the genetic origins of Madagascar. It is about the taxonomy and distribution of a specific invasive reptile species."
-    },
-    "references": [],
-    "refs_explored": false,
-    "status": "rejected"
-  },
-  "42908892": {
-    "pmid": "42908892",
-    "pmcid": "PMC13683449",
-    "doi": "10.1016/j.onehlt.2026.101606",
-    "title": "Extended spectrum beta lactamases and carbapenemase-producing &lt;i&gt;Escherichia coli&lt;/i&gt; in humans, animals and the environment in East Africa: a scoping review.",
-    "year": 2026,
-    "abstract": "<h4>Background</h4>Antimicrobial resistance (AMR) is escalating in East Africa through close human-animal-environment interactions. Extended-spectrum beta-lactamases (ESBL) and carbapenemase-producing <i>Escherichia coli</i> are clinically critical pathogens, yet local evidence is limited. This scoping review synthesizes evidence on ESBL and carbapenemase-producing <i>E. coli</i> in East Africa to inform One Health AMR control strategies.<h4>Methods</h4>Following PRISMA-ScR guidelines, PubMed and Scopus were searched, identifying 279 records published between 2015 and 2025. After removing duplicates and screening, 185 articles were assessed for eligibility; 154 studies spanning human, animal and environmental sources met the inclusion criteria. Two reviewers independently extracted epidemiological, microbiological and molecular data in Covidence, including resistance genes and transmission evidence.<h4>Results</h4>The 154 included studies spanned 11 East African countries, led by Ethiopia (<i>n</i> = 55), Tanzania (<i>n</i> = 39) and Uganda (<i>n</i> = 22). Most studies (85.7%) were cross-sectional and human-focused (68.2%), with only 19 (12.3%) using a multi-sector One Health design. Overall, 21,554 <i>E. coli</i> isolates were recovered from 74,700 samples. ESBL prevalence was reported in 117 studies (76.0%, median 46.8%) and carbapenemase prevalence in 65 (42.2%, median 3.3%), representing heterogeneous study-level estimates. <i>bla</i> <sub>CTX-M</sub> predominated (89.9%), led by <i>bla</i> <sub>CTX-M-15</sub> (26.1%); reported carbapenemase genes included <i>bla</i> <sub>NDM</sub>, <i>bla</i> <sub>OXA-48</sub>, <i>bla</i> <sub>OXA-181</sub> and <i>bla</i> <sub>KPC.</sub> Whole-genome sequencing in 30 studies (19.5%) identified high-risk clones ST131, ST10, ST38 and ST410, though animal, food-chain and environmental sectors remained underrepresented.<h4>Conclusion</h4>This review maps the current evidence on landscape for ESBL/carbapenemase- producing <i>E. coli</i> in East Africa, highlighting gaps in surveillance that are largely due to heterogeneity of available genomics data and limited longitudinal data within the \"One Health\" sectors. We recommend scaling up genomic capacity and standardized longitudinal surveillance to better understand national and regional AMR transmission and MDR <i>E. coli</i> infections.",
-    "pdf_path": null,
-    "xml_path": null,
-    "evaluation": {
-      "score": 0,
-      "keywords": [],
-      "reasoning": "The article focuses on <i>Escherichia coli</i> resistance in East Africa, which is not directly related to human population genetics or the genetic origins of Madagascar. It does not discuss Austronesian and Bantu admixture, Indian Ocean migrations, or human population genomics methods."
+      "reasoning": "The article focuses on the genomic insights into the re-emergence of chikungunya virus on Réunion Island, which is not directly related to human population genetics or the genetic origins of Madagascar."
     },
     "references": [],
     "refs_explored": false,
@@ -605,7 +497,25 @@
     "evaluation": {
       "score": 0,
       "keywords": [],
-      "reasoning": "The article focuses on shark and ray areas in the Western Indian Ocean, which is not directly related to human population genetics or the genetic origins of Madagascar. The content is about conservation and marine protected areas, not human population genomics."
+      "reasoning": "The article focuses on shark and ray areas in the Western Indian Ocean, which is not directly related to human population genetics or the genetic origins of Madagascar."
+    },
+    "references": [],
+    "refs_explored": false,
+    "status": "rejected"
+  },
+  "43081938": {
+    "pmid": "43081938",
+    "pmcid": "PMC13798371",
+    "doi": "10.1111/irv.70364",
+    "title": "Australia's Expanding H5N1 Wildlife Outbreak: Lessons From a Panzootic That Has Outgrown Conventional Preparedness.",
+    "year": 2026,
+    "abstract": "",
+    "pdf_path": null,
+    "xml_path": null,
+    "evaluation": {
+      "score": 0,
+      "keywords": [],
+      "reasoning": "The article's title and abstract indicate it is focused on a wildlife outbreak in Australia related to H5N1, which is not directly related to human population genetics or Madagascar. The focus is on wildlife and not human populations or migration patterns."
     },
     "references": [],
     "refs_explored": false,
@@ -629,289 +539,73 @@
     "refs_explored": false,
     "status": "rejected"
   },
-  "43033420": {
-    "pmid": "43033420",
-    "pmcid": "PMC13772089",
-    "doi": "10.1080/22221751.2026.2756038",
-    "title": "Genomic epidemiology of CHIKV during the largest outbreak in Mainland China - implication for CHIKV intervention.",
+  "42719027": {
+    "pmid": "42719027",
+    "pmcid": "PMC13555132",
+    "doi": "10.3897/bdj.14.e199400",
+    "title": "Contribution to the DNA barcode reference library for Réunion Pteridophyta.",
     "year": 2026,
-    "abstract": "Chikungunya virus (CHIKV) has caused recurrent epidemics across tropical and subtropical regions globally. In 2025, Guangdong, China, experienced the largest documented CHIKV outbreak in mainland China, with 23,464 reported cases across all 21 prefecture-level cities. We conducted integrated epidemiological, genomic, and phylodynamic analyses to investigate the outbreak's origins, transmission dynamics, and CHIKV lineage evolution. The Guangdong strain belongs to the East/Central/South African (ECSA) genotype, Middle African lineage (ECSA-MAL) - one of several CHIKV lineages co-circulating globally in 2025; a long internal branch separates ECSA-MAL from previously sequenced relatives, indicating substantial surveillance gaps in endemic regions. Phylodynamic analysis using a local molecular clock model estimated that the viral introduction occurred within a narrow window in early April 2025 (95% HPD: March 26-April 12), suggesting a 2.5-month period of cryptic transmission prior to detection. The prolonged silent phase aligns with vector dynamics: the Mosquito Ovitrap Index in the outbreak town of Beijiao, Foshan, stayed low in April (3.0) before surging to 9.0 through July - consistent with suppressed early transmission followed by seasonal amplification. Human migration from the two epidemic epicenters was moderately associated with the spatial distribution of cases (Spearman ρ around 0.5), while mosquito ecology may constrain spatial spread. Phylowave analysis on global circulating strains identified 33 lineage-defining mutations across 14 sublineages, concentrated in NSP3, E1 and E2. Four of these have been experimentally validated as adaptive mutations. This study demonstrates the critical need for enhanced genomic surveillance during pre-peak months and underscores the importance of monitoring adaptive mutations across diverse ecological regions.",
+    "abstract": "<h4>Background</h4>Expanding DNA barcode reference libraries is essential to support ecological surveys, conservation assessments and future metabarcoding applications. Réunion Island (Mascarene's Archipelago) hosts a rich diversity of pteridophytes despite its small surface area. Although the chloroplastic rbcL sequences are available for several fern taxa in public databases, additional regions with high variability such as trnH-psbA are still under-represented for the Réunion pteridoflora. This dataset has been produced in the framework of the FRBOL (FRench Barcode Of Life) network.<h4>New information</h4>The current curated DNA barcode dataset contains 84 pteridophyte species from Réunion Island, representing approximately 25% of the pteridophyte species present on the Island. All specimens were morphologically identified by a specialist and are preserved as vouchers in the public herbarium of the University of Réunion (REU). A total of 163 sequences of rbcLa (86) and trnH-psbA (77) were generated and deposited in the Barcode of Life Data System (BOLD) with complete associated metadata and photos. While numerous rbcLa sequences were already available on GenBank, our dataset provides newlygenerated sequences linked to curated vouchers on BOLD and substantially increases the representation of trnH-psbA for the Island's pteridophytes. Additionally, this work documents the first record of <i>Pteris ensiformis</i> Burm.f., an exotic species for Réunion. Morphological examination allowed the identification of this newly-recorded species, which was corroborated by molecular analyses.",
     "pdf_path": null,
     "xml_path": null,
     "evaluation": {
       "score": 0,
       "keywords": [],
-      "reasoning": "The article focuses on the genomic epidemiology of CHIKV in mainland China, which is not directly related to human population genetics or the genetic origins of Madagascar. The research is about a specific viral outbreak and its genetic evolution, not about human admixture or migration patterns."
+      "reasoning": "The article focuses on DNA barcode reference library for Réunion pteridophyta, which is not related to human population genetics or Madagascar. It is about botany and ecology."
     },
     "references": [],
     "refs_explored": false,
     "status": "rejected"
   },
-  "42243875": {
-    "pmid": "42243875",
-    "pmcid": "PMC13234983",
-    "doi": "10.1186/s40249-026-01465-2",
-    "title": "Genomic epidemiology reveals the origins and transmission dynamics of chikungunya virus in China.",
+  "39169618": {
+    "pmid": "39169618",
+    "pmcid": "PMC11415767",
+    "doi": "10.1016/j.xhgg.2024.100343",
+    "title": "Mid-pass whole-genome sequencing in a Malagasy cohort uncovers body composition associations.",
+    "year": 2024,
+    "abstract": "The majority of human genomic research studies have been conducted in European-ancestry cohorts, reducing the likelihood of detecting potentially novel and globally impactful findings. Here, we present mid-pass whole-genome sequencing data and a genome-wide association study in a cohort of 264 self-reported Malagasy individuals from three locations on the island of Madagascar. We describe genetic variation in this Malagasy cohort, providing insight into the shared and unique patterns of genetic variation across the island. We observe phenotypic variation by location and find high rates of hypertension, particularly in the Southern Highlands sampling site, as well as elevated self-reported malaria prevalence in the West Coast site relative to other sites. After filtering to a subset of 214 minimally related individuals, we find a number of genetic associations with body composition traits, including many variants that are only observed in African populations or populations with admixed African ancestry from the 1000 Genomes Project. This study highlights the importance of including diverse populations in genomic research for the potential to gain novel insights, even with small cohort sizes. This project was conducted in partnership and consultation with local stakeholders in Madagascar and serves as an example of genomic research that prioritizes community engagement and potentially impacts our understanding of human health and disease.",
+    "pdf_path": null,
+    "xml_path": null,
+    "evaluation": {
+      "score": 0,
+      "keywords": [],
+      "reasoning": "The article focuses on body composition associations in a Malagasy cohort and does not directly address human population genetics or the genetic origins of Madagascar. The research is centered on phenotypic variation and genetic associations with body composition traits, which are not relevant to the specific research interests of the project."
+    },
+    "references": [],
+    "refs_explored": false,
+    "status": "rejected"
+  },
+  "42950047": {
+    "pmid": "42950047",
+    "pmcid": "PMC13715702",
+    "doi": "10.1126/sciadv.aeh1658",
+    "title": "Cultural norms of exogamy and mobility shape genetic evolution of Central African hunter-gatherers.",
     "year": 2026,
-    "abstract": "<h4>Background</h4>The chikungunya virus (CHIKV) poses a significant public health threat in China, driven by travel-related introductions and local outbreaks. A comprehensive understanding of the spatiotemporal dynamics, viral genetic diversity, and origins of these outbreaks is imperative for surveillance and control measures. This study aimed to characterize the spatiotemporal dynamics of CHIKV in China and elucidate the evolutionary origins of outbreak lineages.<h4>Methods</h4>A systematic collection of epidemiological data on CHIKV cases in China was conducted up to December 2025, resulting in the identification of 416 imported cases and 25,948 local cases. A comprehensive retrieval of all publicly available CHIKV genomes from China was conducted. The composition of viral lineages was determined by employing maximum likelihood phylogeny. Substitution rates were estimated, and time-scaled transmission clusters were generated using Bayesian evolutionary analysis. Discrete phylogeographic reconstruction was used to infer spatial diffusion pathways, with statistical support evaluated using Bayes Factors.<h4>Results</h4>From 1987 to 2025, imported chikungunya cases in China mainly originated from Southeast Asia, especially Myanmar, and were accompanied by several major local outbreaks. Significant outbreaks were reported in Guangdong (2010 and 2025), Yunnan (2019), and Taiwan (2019), with the largest outbreak occurring in Guangdong in 2025 and involving 25,335 cases. Genomic analysis of 314 sequences revealed that the East/Central/South African lineage was the most prevalent, accounting for 92.0% of cases. This lineage includes the Indian Ocean (IOL) and Central African clades. The Asian lineage accounted for the remaining 8.0%. Bayesian analysis identified four independent outbreak clusters. Phylogeographic data supported the conclusion that there were multiple introductions. The IOL clusters spread from Africa and South Asia to Southeast Asia. The 2025 Guangdong outbreak cluster (Central African clade) suggests a possible association with introduction from Africa. The Asian lineage circulated persistently in Southeast Asia before entering Yunnan Province.<h4>Conclusions</h4>CHIKV outbreaks in China are linked to imported cases, and outbreak lineages consistently match recent imports. The virus entered through various, geographically independent routes. These findings underscore the need for genomic-informed surveillance at key entry points and in high-risk regions to anticipate and prevent local epidemics.",
+    "abstract": "Through a hunting and gathering lifestyle, humans have managed to thrive across all terrestrial ecosystems. A key adaptive feature enabling this ecological success is the ability of hunter-gatherer societies to maintain high levels of genetic diversity despite ecological and demographic shocks, but the mechanisms underlying this resilience are poorly understood. Here, we integrate genomic, demographic, mobility, and ethnographic data from two Central African hunter-gatherer populations to show that genetic diversity emerges from interacting effects of population size, mobility, and cultural norms governing marriage. We first demonstrate direct selection against background homozygosity: Even modest increases in runs of homozygosity, in the near absence of close-kin marriages, are associated with reduced reproductive success. Despite regional differences in effective population size, clustering of relatives, sedentism, and exogamy rules, overall levels of homozygosity are similarly low in both populations. These shared genetic outcomes are achieved through distinct strategies: In one region, strict exogamy combined with high lifetime mobility limits local relatedness, whereas in the other, more relaxed exogamy norms are offset by increased male mate-search distances that reduce offspring homozygosity. Together, our results show that human populations flexibly adjust mobility and social norms to demographic constraints to preserve genetic diversity and avoid fitness costs, revealing culture as a central component of human adaptation.",
     "pdf_path": null,
     "xml_path": null,
     "evaluation": {
       "score": 0,
       "keywords": [],
-      "reasoning": "The article focuses on the genomic epidemiology of chikungunya virus in China, which is not directly related to human population genetics or the genetic origins of Madagascar. The research is about virus transmission and does not involve Austronesian, Bantu, or Indian Ocean migrations in human populations."
+      "reasoning": "The article focuses on Central African hunter-gatherers and their cultural norms, but does not discuss Madagascar or human population genetics. It is about human adaptation to ecological and demographic shocks through cultural and mobility strategies."
     },
     "references": [],
     "refs_explored": false,
     "status": "rejected"
   },
-  "42260602": {
-    "pmid": "42260602",
-    "pmcid": "PMC13248234",
-    "doi": "10.1186/s12919-026-00382-4",
-    "title": "The need to strengthen laboratory leadership, systems, and networks to enhance outbreak detection and resilience in Africa: proceedings of a regional workshop.",
+  "43052489": {
+    "pmid": "43052489",
+    "pmcid": "PMC13833670",
+    "doi": "10.1038/s41559-026-03227-7",
+    "title": "Genomic signatures of recent human adaptation to the foraging-to-farming transition.",
     "year": 2026,
-    "abstract": "Africa bears a disproportionate burden of infectious disease outbreaks and antimicrobial resistance, compounded by weaknesses in public health laboratory systems. In line with its mandate to safeguard public health, the Africa Centres for Disease Control and Prevention (Africa CDC) supports its Member States in strengthening public health laboratory capacity. However, gaps in laboratory leadership continue to threaten the resilience and sustainability of these systems. To address this need, Africa CDC convened a Laboratory Leadership Workshop under the Africa Pathogen Genomics Initiative (Africa PGI) - DETECT Project from 27-29 August 2025 in Mombasa, Kenya. The meeting brought together 24 heads of public health and reference laboratories and senior technical experts from 15 Member States. Combining expert presentations, country case studies, and roundtable discussions, participants examined system-level challenges affecting laboratory performance. Workshop proceedings were synthesized according to the predefined thematic areas that guided the workshop discussions, drawing on rapporteurs' reports and validated through participant review. Key issues included overreliance on external funding, fragile procurement and supply chains, limited equipment servicing, weak sample referral networks, fragmented data systems, and inadequate contingency planning. Comparative country experiences showed that stronger domestic financing and institutionalized leadership structures were linked to greater operational continuity. Emerging innovations such as hybrid decentralization of diagnostic services and integrated sample referral networks were discussed, with success contingent on strengthened leadership in strategic planning, resource mobilization, and cross-sector coordination. The workshop identified cross-cutting priorities, including financial independence, sustainable equipment servicing, quality management, One Health-aligned digital interoperability, and leadership networks for building resilient systems. The meeting concluded that beyond infrastructure, Africa's epidemic preparedness depends on empowered and committed leaders capable of overcoming challenges to steer resilient and sustainable laboratory systems.",
+    "abstract": "Human populations across multiple regions transitioned from hunting and foraging to sedentary farming societies starting from ~10 thousand years ago (ka) to 12 ka, narrowing dietary diversity and transforming relationships with animals and pathogens. Here, to investigate how these ecological changes shaped human adaptations, we analysed high-coverage whole-genome sequence data from 1,092 individuals practising hunter-gatherer, agriculturalist and pastoralist lifestyles across 8 geographic regions spanning Africa, Asia and Oceania. Haplotype-based scans revealed pervasive recent positive selection on regulatory variation and genes associated with immune function across all subsistence modes, challenging the notion that agriculturalists alone experienced uniquely strong pathogenic pressures. By explicitly modelling correlations between allele frequencies and subsistence strategy, we uncovered convergent adaptations at a cross-continental scale in pathways beyond immunity, including metabolic, spermatogenesis and developmental pathways, supporting the life history hypothesis that energy allocation to growth, reproduction and maintenance shifted with the adoption of agriculture. Collectively, our findings illuminate the genetic legacy of ecological changes associated with the foraging-to-farming transition and highlight the central role of non-coding regulatory variation in human adaptation.",
     "pdf_path": null,
     "xml_path": null,
     "evaluation": {
       "score": 0,
       "keywords": [],
-      "reasoning": "The article's focus is on laboratory leadership, systems, and networks for outbreak detection and resilience in Africa, which is not directly related to human population genetics or the genetic origins of Madagascar."
-    },
-    "references": [],
-    "refs_explored": false,
-    "status": "rejected"
-  },
-  "42289653": {
-    "pmid": "42289653",
-    "pmcid": "PMC13495268",
-    "doi": "10.1186/s12864-026-13002-4",
-    "title": "Evolutionary dynamics and molecular adaptation of Rift Valley fever virus across human and non-human outbreaks in Africa.",
-    "year": 2026,
-    "abstract": "<h4>Background</h4>Rift Valley fever virus (RVFV) is an emerging zoonotic virus of major public health and veterinary concern across Africa. Although past genomic studies have focused on outbreak response and lineage classification, the molecular mechanisms driving viral persistence and adaptation remain poorly understood. This study aimed to identify RVFV protein-coding mutations and adaptive signatures across multiple epidemics and epizootics in Africa.<h4>Methods</h4>This retrospective genomic analysis examined 596 RVFV segment sequences retrieved from the NCBI Virus database, including L (n = 173), M (n = 196) and S (n = 227) sequences from 13 African countries across human and non-human hosts between 1944 and 2022. Following the identification of protein-coding mutations via Genome Detective and custom scripts, we performed phylogenetic reconstruction using IQ-TREE and host-state reconstruction to map cross-species transmission patterns and selection pressure analyses were conducted using codon-based models implemented in the Datamonkey platform. All data analyses and visualizations were performed using R software.<h4>Results</h4>A total of 7,339 protein-coding mutations were identified, ranging from 2-20 per isolate. RVFV isolates collected in South Africa, Kenya and Madagascar exhibited the highest genomic diversity. Comparative analysis revealed higher mutation burdens in the L and S segments than in the M segment, with broader diversity among non-human hosts. Phylogenetic reconstruction showed that human-derived sequences clustered within livestock and vector lineages, a pattern consistent with significant genetic bottlenecks during spillovers. Notably, host-state reconstruction identified livestock lineages as the primary source of human outbreaks. We identified seven recurrent amino acid mutations across the genome: N277S, N277D and S278N in the polymerase (L); I442S, I442V, V659A in the glycoproteins (M); and N133S in the NSs protein (S). FUBAR-supported signals consistent with diversifying selection were identified at corresponding codon sites, particularly within the polymerase and glycoprotein regions, highlighting candidate residues potentially associated with adaptive processes affecting replication efficiency and immune evasion.<h4>Conclusion</h4>Our findings demonstrate that RVFV evolution across Africa is geographically and temporally heterogeneous, with livestock infections identified as the primary driver of human outbreaks. While RVFV evolution is largely shaped by purifying selection, FUBAR analysis revealed a limited number of candidate codon sites under diversifying selection that may facilitate host-specific adaptation. These host-specific pressures likely contribute to adaptive substitutions that fine-tune polymerase function, alter glycoprotein antigenicity and enhance immune escape. Collectively, these results reveal the molecular mechanisms underpinning viral persistence and provide information to support the design of cross-protective vaccines.",
-    "pdf_path": null,
-    "xml_path": null,
-    "evaluation": {
-      "score": 0,
-      "keywords": [],
-      "reasoning": "The article focuses on the evolutionary dynamics and molecular adaptation of Rift Valley fever virus across human and non-human outbreaks in Africa. While relevant to human health, it does not specifically address human population genetics or the genetic origins of Madagascar. It is about a virus affecting both humans and animals, not directly on A"
-    },
-    "references": [],
-    "refs_explored": false,
-    "status": "rejected"
-  },
-  "41491664": {
-    "pmid": "41491664",
-    "pmcid": "PMC12870283",
-    "doi": "10.1186/s12864-025-12487-9",
-    "title": "Uncovering genetic population structure in the Endangered northern rockhopper penguin (Eudyptes moseleyi) across islands in the Southern Atlantic and Indian oceans.",
-    "year": 2026,
-    "abstract": "BACKGROUND: The northern rockhopper penguin (Eudyptes moseleyi) is a threatened species, listed as Endangered globally by the IUCN owing to rapid population decreases in the past, combined with a limited distributional range. Their breeding is confined to five islands in the central South Atlantic Ocean (Gough, Nightingale, Inaccessible, Alex (= Middle), and Tristan da Cunha) and two islands in the southern Indian Ocean (Amsterdam and Saint Paul). Non-breeding birds forage widely in these oceans and vagrant individuals have been recorded in the Falkland Islands/Malvinas, South Africa, Kerguelen Archipelago, Australia, and New Zealand. The origins of these vagrant birds are largely unknown, and it remains unclear to what extent northern rockhopper penguins move between islands and oceans. Understanding connectivity between populations is essential for developing appropriate conservation strategies, especially as some populations may be at greater extinction risk than others. RESULTS: Northern rockhopper penguins from the two oceanic basins are genetically distinct, with minimal evidence of migration between ocean basins. No substructure was detected within ocean island groups and although low, the level of migration between islands was sufficient to prevent genetic differentiation. Differential signatures of genetic diversity and inbreeding may also suggest some island populations are at higher risk of inbreeding depression. CONCLUSIONS: This study provides the first comprehensive genetic population structure analysis of the entire breeding range of the Endangered northern rockhopper penguin. This gives an unparalleled understanding of the connectivity within and between populations breeding in the Atlantic and Indian oceans, and highlights areas for further investigation. Knowledge of genetic structure and population dynamics can inform effective conservation management by predicting a species’ ability to adapt and remain resilient to local or global threats, including the increasing impacts of climate-driven changes in marine environments. Our results suggest that northern rockhopper penguins should be managed as two conservation management units to maximise the conservation of genetic diversity within the species and allow strategies to be developed that consider the different pressures affecting the populations in each ocean basin.",
-    "pdf_path": null,
-    "xml_path": null,
-    "evaluation": {
-      "score": 0,
-      "keywords": [],
-      "reasoning": "The article focuses on the genetic population structure of the northern rockhopper penguin, which is a non-human organism. The research is relevant to ecology and conservation biology, but not to human population genetics or the genetic origins of Madagascar."
-    },
-    "references": [],
-    "refs_explored": false,
-    "status": "rejected"
-  },
-  "42565097": {
-    "pmid": "42565097",
-    "pmcid": "PMC13446898",
-    "doi": "10.3389/fgene.2026.1870791",
-    "title": "The genetic architecture of human skin pigmentation: evolution and adaptation across global populations.",
-    "year": 2026,
-    "abstract": "Human skin pigmentation is a dynamic and highly adaptive trait influenced by genetic, environmental, and cultural factors. It is driven by variation in ultraviolet radiation, governed by a complex polygenic structure, and further modulated through gene-culture interactions. This review synthesizes advances from evolutionary biology, anthropology, molecular genetics, and gene-culture coevolution to provide an integrated framework for understanding global diversity of pigmentation. We take a distinct approach by focusing on the major evolutionary hypotheses and the polygenic architecture underlying pigmentation. We emphasize both large-effect loci, including <i>SLC24A5</i>, <i>SLC45A2</i>, and <i>MC1R</i>, as well as population-specific adaptive variants identified through recent genomic and functional studies. Using evidence from diverse global populations, we examine how natural selection, demographic processes, and convergent evolution have jointly structured present-day variation in human skin pigmentation. We further emphasize how cultural practices, including clothing, diet, and mobility, have generated gene-culture feedback that modulates selective pressures over evolutionary timescales, underscoring the need for integrative, multi-ethnic research approaches that trace the temporal variation of skin pigmentation and advance its broader biomedical and anthropological implications.",
-    "pdf_path": null,
-    "xml_path": null,
-    "evaluation": {
-      "score": 0,
-      "keywords": [],
-      "reasoning": "The article focuses on human skin pigmentation, which is not directly related to the genetic origins of Madagascar. It does not address Austronesian and Bantu admixture, Indian Ocean migrations, or human population genomics methods."
-    },
-    "references": [],
-    "refs_explored": false,
-    "status": "rejected"
-  },
-  "43011342": {
-    "pmid": "43011342",
-    "pmcid": "PMC13749159",
-    "doi": "10.1111/eva.70364",
-    "title": "Editorial: Genomic Assessment of Adaptive Potential of Populations to Environmental Challenges: Applications to Management and Conservation.",
-    "year": 2026,
-    "abstract": "Rapid environmental change poses unprecedented challenges for species persistence, threatening not only population size but the genomic adaptive variation required for evolutionary responses. Understanding this adaptive potential is crucial for effective management and conservation strategies, as it determines a population's capacity to cope with current and future climate shifts, habitat loss, emerging diseases and other environmental pressures. This Special Issue is therefore timely in the context of advancing genetic diversity monitoring recommendations (e.g., UN Convention on Biological Diversity Target 4), bringing together 40 original papers, perspectives and reviews that link genomic insights to conservation status and practice. The contributions span empirical studies, mechanistic investigations, theoretical frameworks and applied case studies. Together, these studies highlight how genomic approaches can illuminate the mechanisms and distribution of adaptive variation and inform strategies to maintain population resilience and guide effective management under environmental change.",
-    "pdf_path": null,
-    "xml_path": null,
-    "evaluation": {
-      "score": 0,
-      "keywords": [],
-      "reasoning": "The article is focused on the genomic assessment of adaptive potential in species persistence, which is not directly related to human population genetics or the genetic origins of Madagascar. It discusses environmental challenges and conservation strategies, which are outside the scope of the research project on Madagascar's population genetics."
-    },
-    "references": [],
-    "refs_explored": false,
-    "status": "rejected"
-  },
-  "32477280": {
-    "pmid": "32477280",
-    "pmcid": "PMC7233131",
-    "doi": "10.3389/fmicb.2020.00711",
-    "title": "Population Genomics of <i>Mycobacterium leprae</i> Reveals a New Genotype in Madagascar and the Comoros.",
-    "year": 2020,
-    "abstract": "Human settlement of Madagascar traces back to the beginning of the first millennium with the arrival of Austronesians from Southeast Asia, followed by migrations from Africa and the Middle East. Remains of these different cultural, genetic, and linguistic legacies are still present in Madagascar and other islands of the Indian Ocean. The close relationship between human migration and the introduction and spread of infectious diseases, a well-documented phenomenon, is particularly evident for the causative agent of leprosy, <i>Mycobacterium leprae</i>. In this study, we used whole-genome sequencing (WGS) and molecular dating to characterize the genetic background and retrace the origin of the <i>M. leprae</i> strains circulating in Madagascar (<i>n</i> = 30) and the Comoros (<i>n</i> = 3), two islands where leprosy is still considered a public health problem and monitored as part of a drug resistance surveillance program. Most <i>M. leprae</i> strains (97%) from Madagascar and Comoros belonged to a new genotype as part of branch 1, closely related to single nucleotide polymorphism (SNP) type 1D, named 1D-Malagasy. Other strains belonged to the genotype 1A (3%). We sequenced 39 strains from nine other countries, which, together with previously published genomes, amounted to 242 genomes that were used for molecular dating. Specific SNP markers for the new 1D-Malagasy genotype were used to screen samples from 11 countries and revealed this genotype to be restricted to Madagascar, with the sole exception being a strain from Malawi. The overall analysis thus ruled out a possible introduction of leprosy by the Austronesian settlers and suggests a later origin from East Africa, the Middle East, or South Asia.",
-    "pdf_path": null,
-    "xml_path": null,
-    "evaluation": {
-      "score": 0,
-      "keywords": [],
-      "reasoning": "The article focuses on the genetic background and origin of <i>Mycobacterium leprae</i> strains in Madagascar and the Comoros, which is not directly related to human population genetics of Madagascar. It discusses the spread of leprosy and the genetic diversity of the pathogen, but does not address the admixture history or migration patterns of the"
-    },
-    "references": [],
-    "refs_explored": false,
-    "status": "rejected"
-  },
-  "31617954": {
-    "pmid": "31617954",
-    "pmcid": "PMC6916536",
-    "doi": "10.1002/evan.21801",
-    "title": "Unraveling African diversity from a cross-disciplinary perspective.",
-    "year": 2019,
-    "abstract": "",
-    "pdf_path": null,
-    "xml_path": null,
-    "evaluation": {
-      "score": 0,
-      "keywords": [],
-      "reasoning": "The title and abstract do not provide any specific information related to human population genetics or Madagascar. The focus is on African diversity from a cross-disciplinary perspective, which does not meet the criteria for relevance to the research project on human population genetics and the genetic origins of Madagascar."
-    },
-    "references": [],
-    "refs_explored": false,
-    "status": "rejected"
-  },
-  "42093156": {
-    "pmid": "42093156",
-    "pmcid": "PMC13213775",
-    "doi": "10.1016/j.xhgg.2026.100623",
-    "title": "Layers in the sand: The genetic imprint of migration, culture, and Indus craft in the Thar Desert.",
-    "year": 2026,
-    "abstract": "The Thar Desert of northwestern India, despite its harsh ecology, has sustained settlement of ancient crafts and pastoral communities. Their persistence provides a unique opportunity to study how migration, ecology, and culture have shaped genetic diversity. We analyzed genome-wide SNP data from 176 individuals across eight occupational communities along with global Indian populations and diverse ancient genomes. Population history, ancestral migration, population structure, demography, admixture, and founder effects were elucidated using diverse population genetic statistical methods. The Thar groups occupy an intermediate position on the Indian north-south cline. Pastoralists and artisans (woodcarvers and Persian gold embossers) align with West Eurasian lineages, while potters and performers align with southern clines. Uniparental data confirmed heterogeneous Indian lineages. Gene-culture co-evolution was evident from the lactase-persistence allele being higher in pastoralists but lower in gold embossers despite shared ancestry. Noteworthy, despite the desert environment, the populations retain a high frequency of the SLC24A5 allele associated with lighter skin pigmentation in Europeans. Demographic analyses indicate an admixture of 60-80 generations before present and strong founder effects in certain groups, particularly tie and dye and Persian migrant artisans ∼500-600 years ago. Ancient DNA (aDNA) comparisons confirmed continuity with the Indus Periphery and historical South Asian populations. The genetic landscape of the Thar is a palimpsest shaped by successive layers of settlement, migration, and cultural continuity. By establishing the genomic baseline of Thar's craft and pastoral communities, this study shows how ecology and endogamy, along with population history, shape distinct genetic landscapes. These findings provide essential context for studying genetic risk, adaptation, and human resilience in extreme environments.",
-    "pdf_path": null,
-    "xml_path": null,
-    "evaluation": {
-      "score": 2,
-      "keywords": [],
-      "reasoning": "The article focuses on the Thar Desert in northwestern India, which is not directly related to Madagascar. While it discusses genetic admixture and migration, the specific context and populations studied do not align with the research on human population genetics of Madagascar."
-    },
-    "references": [],
-    "refs_explored": false,
-    "status": "rejected"
-  },
-  "W2119599448": {
-    "pmid": "W2119599448",
-    "pmcid": null,
-    "doi": "10.1353/jwh.2006.0014",
-    "title": "The Indian Ocean in Eurasian and African World-Systems before the Sixteenth Century",
-    "year": 2005,
-    "abstract": "The rise of towns and states and the expansion of exchange networks have resulted in the formation of various world-systems in Asia, Africa, and Europe since the fourth millennium B.C. In the first century A.D., exchanges transformed the Indian Ocean into a unified space embedded in a Eurasian and African world-system. This system evolved until the sixteenth century through four cycles that saw growing integration of its parts, demographic increase, general growth of commerce and production, and the simultaneous development of hierarchical relations between cores and peripheries within an international division of labor. This early history sheds light on the period that would follow, which saw the emergence of the modern capitalist world-system, and perhaps also provides some hints as to the possible futures of the system.",
-    "pdf_path": null,
-    "xml_path": null,
-    "evaluation": {
-      "score": 0,
-      "keywords": [],
-      "reasoning": "The article focuses on the historical development of world-systems in Asia, Africa, and Europe, and does not directly relate to human population genetics or the genetic origins of Madagascar."
-    },
-    "references": [],
-    "refs_explored": false,
-    "status": "rejected"
-  },
-  "W2039438307": {
-    "pmid": "W2039438307",
-    "pmcid": null,
-    "doi": "10.1007/s10963-013-9067-4",
-    "title": "East Africa and Madagascar in the Indian Ocean world",
-    "year": 2013,
-    "abstract": "",
-    "pdf_path": null,
-    "xml_path": null,
-    "evaluation": {
-      "score": 0,
-      "keywords": [],
-      "reasoning": "The article title and abstract do not provide any information related to human population genetics, genetic origins of Madagascar, Austronesian and Bantu admixture, or Indian Ocean migrations. The focus is on East Africa and Madagascar within the broader context of the Indian Ocean world, which is unrelated to the specific research interests of the"
-    },
-    "references": [],
-    "refs_explored": false,
-    "status": "rejected"
-  },
-  "16494531": {
-    "pmid": "16494531",
-    "pmcid": "1382018",
-    "doi": "10.1371/journal.pbio.0040072",
-    "title": "A Map of Recent Positive Selection in the Human Genome",
-    "year": 2006,
-    "abstract": "The identification of signals of very recent positive selection provides information about the adaptation of modern humans to local conditions. We report here on a genome-wide scan for signals of very recent positive selection in favor of variants that have not yet reached fixation. We describe a new analytical method for scanning single nucleotide polymorphism (SNP) data for signals of recent selection, and apply this to data from the International HapMap Project. In all three continental groups we find widespread signals of recent positive selection. Most signals are region-specific, though a significant excess are shared across groups. Contrary to some earlier low resolution studies that suggested a paucity of recent selection in sub-Saharan Africans, we find that by some measures our strongest signals of selection are from the Yoruba population. Finally, since these signals indicate the existence of genetic variants that have substantially different fitnesses, they must indicate loci that are the source of significant phenotypic variation. Though the relevant phenotypes are generally not known, such loci should be of particular interest in mapping studies of complex traits. For this purpose we have developed a set of SNPs that can be used to tag the strongest approximately 250 signals of recent selection in each population.",
-    "pdf_path": null,
-    "xml_path": null,
-    "evaluation": {
-      "score": 0,
-      "keywords": [],
-      "reasoning": "The article focuses on signals of very recent positive selection in the human genome, which is not directly related to the genetic origins of Madagascar or the specific admixture patterns of Austronesian and Bantu populations. The study is about human population genetics in general, not specifically about Madagascar."
-    },
-    "references": [],
-    "refs_explored": false,
-    "status": "rejected"
-  },
-  "15288523": {
-    "pmid": "15288523",
-    "pmcid": null,
-    "doi": "10.1016/j.jhevol.2004.05.005",
-    "title": "A chronology for late prehistoric Madagascar",
-    "year": 2004,
-    "abstract": "",
-    "pdf_path": null,
-    "xml_path": null,
-    "evaluation": {
-      "score": 0,
-      "keywords": [],
-      "reasoning": "The article title and abstract do not provide any information related to human population genetics, Madagascar, Austronesian and Bantu admixture, or Indian Ocean migrations. The content appears to be about the chronology of late prehistoric Madagascar, which is unrelated to the research project on human population genetics of Madagascar."
-    },
-    "references": [],
-    "refs_explored": false,
-    "status": "rejected"
-  },
-  "20531471": {
-    "pmid": "20531471",
-    "pmcid": null,
-    "doi": "10.1038/nature09103",
-    "title": "The genome-wide structure of the Jewish people",
-    "year": 2010,
-    "abstract": "",
-    "pdf_path": null,
-    "xml_path": null,
-    "evaluation": {
-      "score": 0,
-      "keywords": [],
-      "reasoning": "The article's title and abstract do not mention Madagascar, Jewish people, or any genetic admixture related to Madagascar. The focus is on the Jewish people, which is not relevant to the research project on human population genetics and the genetic origins of Madagascar."
-    },
-    "references": [],
-    "refs_explored": false,
-    "status": "rejected"
-  },
-  "W2058316175": {
-    "pmid": "W2058316175",
-    "pmcid": null,
-    "doi": "10.1007/bf00997802",
-    "title": "The culture history of Madagascar",
-    "year": 1993,
-    "abstract": "",
-    "pdf_path": null,
-    "xml_path": null,
-    "evaluation": {
-      "score": 0,
-      "keywords": [],
-      "reasoning": "The article title 'The culture history of Madagascar' does not indicate any relevance to human population genetics, genetic origins, or admixture in Madagascar. It appears to be focused on cultural history rather than biological or genetic research."
+      "reasoning": "The article focuses on the foraging-to-farming transition and its genetic signatures across multiple regions, but it does not specifically relate to Madagascar, Austronesian and Bantu admixture, or the genetic origins of Madagascar. The study is about human populations in Africa, Asia, and Oceania."
     },
     "references": [],
     "refs_explored": false,
