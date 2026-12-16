@@ -5,11 +5,15 @@
 /**/__pycache__
 pyrightconfig.json
 
-# --- Local files ---
-data/operon.log
-data/.active_profile 
-data/*/*.log
-.DS_Store
-docs
+# Library files
+data
+# Keep profiles definition
+!data/profiles/
+!data.profiles/*.toml
 
+# Mac OS files
+.DS_Store
 .aider*
+
+# Nodes 
+docs
