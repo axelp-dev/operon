@@ -164,6 +164,21 @@ def cmd_library_status(args: argparse.Namespace) -> None:
     print()
 
 
+def cmd_library_export(args: argparse.Namespace) -> None:
+    from src.library.export import export_to_bibtex
+
+    ctx = load_operon_context(profile_override=args.profile)
+    out_path = args.output or (ctx.data_dir / "library.bib")
+    count, saved_path = export_to_bibtex(
+        index_path=ctx.index_path,
+        output_path=out_path,
+        min_score=args.min_score,
+    )
+    print(
+        f"[EXPORT] {count} articles (score ≥ {args.min_score}) exported -> {saved_path}"
+    )
+
+
 def cmd_not_implemented(args: argparse.Namespace) -> None:
     print(f"Module '{args.command}' prévu dans la roadmap, pas encore implémenté.")
 
@@ -272,6 +287,25 @@ def build_parser() -> argparse.ArgumentParser:
         help="Best scored articles number to show",
     )
     lib_status.set_defaults(func=cmd_library_status)
+
+    # operon library export
+    lib_export = lib_sub.add_parser(
+        "export", parents=[common], help="Export retained articles to BibTeX (.bib)"
+    )
+    lib_export.add_argument(
+        "--min-score",
+        type=int,
+        default=3,
+        help="Minimum score to export (default: 3)",
+    )
+    lib_export.add_argument(
+        "-o",
+        "--output",
+        type=Path,
+        default=None,
+        help="Output .bib path (default: data/<profile>/library.bib)",
+    )
+    lib_export.set_defaults(func=cmd_library_export)
 
     # --- 4. INGEST & SYNTH ---
     ingest_p = subparsers.add_parser(
