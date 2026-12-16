@@ -63,7 +63,7 @@ def cmd_library_search(args: argparse.Namespace) -> None:
             "raw_candidates": [],
             "new_articles": [],
             "rejected_articles": [],
-            "n_iter": 1,
+            "n_iter": 0,
             "max_iter": ctx.search.max_iter,
         },
         context=ctx,

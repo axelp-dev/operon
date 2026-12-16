@@ -101,7 +101,7 @@ def node_search(state: FetchState, runtime: Runtime[OperonContext]) -> dict:
     """
     Deterministic searching node with automatic provider fallback.
     """
-    runtime.context.log.wave(state["n_iter"], state["max_iter"])
+    runtime.context.log.wave(state["n_iter"] + 1, state["max_iter"])
 
     # Get next query
     query = state["next_queries"][0]
