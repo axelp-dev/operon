@@ -41,3 +41,58 @@ def get_min_scored_articles(
         key=lambda art: art.evaluation.score if art.evaluation else 0, reverse=True
     )
     return selected_articles[:max_articles]
+
+
+def get_corpus_summary(index_path: Path, history_path: Path, runs_path: Path) -> dict:
+    """Process statistics on current library for CLI output"""
+    # Load JSON data
+    index = _load_json_database(index_path)
+    history = _load_json_database(history_path)
+    runs = (
+        json.loads(runs_path.read_text(encoding="utf-8")) if runs_path.exists() else []
+    )
+
+    score_counts = {5: 0, 4: 0, 3: 0, 2: 0, 1: 0, 0: 0}
+    pending_dl = 0
+    downloaded = 0
+
+    # Process stats
+    for art in index.values():
+        sc = art.get("evaluation", {}).get("score")
+        if sc in score_counts:
+            score_counts[sc] += 1
+        status = art.get("status", "")
+        if status == "accepted_pending_download":
+            pending_dl += 1
+        elif status == "pending_parse":
+            downloaded += 1
+
+    for art in history.values():
+        sc = art.get("evaluation", {}).get("score")
+        if sc in score_counts:
+            score_counts[sc] += 1
+
+    # Sort articles by score and year
+    ranked = sorted(
+        index.values(),
+        key=lambda a: (
+            a.get("evaluation", {}).get("score", 0),
+            a.get("year") or 0,
+        ),
+        reverse=True,
+    )
+
+    if len(runs) == 0:
+        recent_runs = []
+    else:
+        recent_runs = list(runs.values())[-5:]
+
+    return {
+        "accepted_total": len(index),
+        "rejected_total": len(history),
+        "score_counts": score_counts,
+        "pending_download": pending_dl,
+        "downloaded": downloaded,
+        "top_articles": ranked,
+        "recent_runs": recent_runs,
+    }

@@ -4,6 +4,7 @@ from pathlib import Path
 
 from src.config import load_operon_context
 from src.library.graphs import build_search_graph, build_snowball_graph
+from src.library.storage import get_corpus_summary
 from src.profiles import *
 
 # --- LOAD CONFIG -------------------------------
@@ -95,7 +96,72 @@ def cmd_library_download(args: argparse.Namespace) -> None:
 
 
 def cmd_library_status(args: argparse.Namespace) -> None:
-    print(f"[STATUS] Résumé de data/index.json et data/history.json pour {args.config}")
+    ctx = load_operon_context(profile_override=args.profile)
+    stats = get_corpus_summary(ctx.index_path, ctx.history_path, ctx.runs_saves)
+
+    BOLD, CYAN, GREEN, YELLOW, DIM, RESET = (
+        "\033[1m",
+        "\033[36m",
+        "\033[32m",
+        "\033[33m",
+        "\033[2m",
+        "\033[0m",
+    )
+
+    print(f"\n{BOLD}{CYAN}=== OPERON CORPUS STATUS : {ctx.profile_name} ==={RESET}")
+    print(f"Folder   : {ctx.data_dir}/")
+    print(
+        f"Articles  : {GREEN}{stats['accepted_total']} accepted{RESET} (index.json) | "
+        f"{DIM}{stats['rejected_total']} rejected (history.json){RESET}"
+    )
+    print(
+        f"Assets    : {stats['downloaded']} downloaded | "
+        f"{stats['pending_download']} pending download"
+    )
+
+    sc = stats["score_counts"]
+    print(
+        f"Scores    : [5★: {sc[5]}]  [4★: {sc[4]}]  [3★: {sc[3]}]  "
+        f"{DIM}[2: {sc[2]} | 1: {sc[1]} | 0: {sc[0]}]{RESET}"
+    )
+
+    # --- Historique récent des runs ---
+    print(f"\n{BOLD}Last runs :{RESET}")
+    if not stats["recent_runs"]:
+        print(f"  {DIM}None runs recorded for this profile.{RESET}")
+    else:
+        for r in stats["recent_runs"]:
+            yield_pct = r["accepted"] / r["candidated_evaluated"]
+            print(
+                f"  • {r['timestamp']} | {r['command']:<8} | {r['model']:<12} | "
+                f"+{r['accepted']} kept / {r['candidated_evaluated']} eval ({yield_pct:.4f}%)"
+            )
+
+    # --- Top N articles ---
+    print(f"\n{BOLD}Top {min(args.top, len(stats['top_articles']))} articles :{RESET}")
+    for art in stats["top_articles"][: args.top]:
+        score = art.get("evaluation", {}).get("score", "?")
+        year = art.get("year") or "----"
+        title = (art["title"][:50] + "…") if len(art["title"]) > 73 else art["title"]
+        print(f"  [{score}/5] ({year}) {art['pmid']:<10} {title}")
+
+    # --- Conseil heuristique de pilotage ---
+    high_seeds = sc[5] + sc[4]
+    last_run = stats["recent_runs"][-1] if stats["recent_runs"] else None
+    print(f"\n{BOLD}{YELLOW}Conseil pilotage :{RESET} ", end="")
+    if high_seeds < 10:
+        print("Peak kernel (<10 articles ≥ 4/5) -> launch 'operon library search'.")
+    elif last_run and last_run["command"] == "search" and last_run["yield_pct"] < 15.0:
+        print("Search saturated (<15% yield) -> try 'operon library snowball'.")
+    elif last_run and last_run["command"] == "snowball" and last_run["accepted"] == 0:
+        print(
+            "Snowball saturated (0 new article) -> launch 'operon library download' or try a new 'search'"
+        )
+    else:
+        print(
+            f"Healthy corpus ({high_seeds} seeds ≥ 4/5) -> ready for 'snowball' or 'download'."
+        )
+    print()
 
 
 def cmd_not_implemented(args: argparse.Namespace) -> None:
