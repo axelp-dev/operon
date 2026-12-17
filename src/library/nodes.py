@@ -24,8 +24,8 @@ from src.library.storage import _load_json_database, get_min_scored_articles
 # --- PROVIDERS -------------------------------
 
 SEARCH_PROVIDERS = [
-    ("EuropePMC", search_europe_pmc),
     ("NCBI_PubMed", search_ncbi_pubmed),
+    ("EuropePMC", search_europe_pmc),
     ("OpenAlex", search_openalex),
 ]
 
@@ -321,6 +321,9 @@ def node_download(state: FetchState, runtime: Runtime[OperonContext]) -> dict:
 
 def route_after_filter(state: FetchState, runtime: Runtime[OperonContext]) -> str:
     """Decide to continue download of not"""
+    if state["n_iter"] == state["max_iter"]:
+        runtime.context.log.info("max_iter reached")
+        return "end"
     if len(state["new_articles"]) > 0:
         return "read"
     if len(state["next_queries"]) > 0:
@@ -348,6 +351,6 @@ def route_after_building_queries(
         return "end"
     else:
         runtime.context.log.info(
-            f"[Continue] Restart query for iter {state['n_iter']}/{state['max_iter']}..."
+            f"[Continue] Restart query for iter {state['n_iter'] + 1}/{state['max_iter']}..."
         )
         return "query"
