@@ -1,4 +1,4 @@
-# Operon
+# Operon - v0.1.0
 
 **Operon** is an open-source, modular LangGraph-based CLI tool that automates scientific literature discovery and triage using local or lab-hosted LLMs (Ollama).
 

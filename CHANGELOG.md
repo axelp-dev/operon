@@ -1,48 +1,54 @@
-# Operon Changes
+# Operon Changelog
 
-## TODO
+All notable changes to this project will be documented in this file.
 
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
 
 ---
 
-## Unreleased
+## [0.1.0] - 2026-12-17
+
+Initial release of **Operon** (`library` module): multi-project CLI tool for local/Tailscale-backed scientific literature discovery, LLM triage, and co-citation snowballing.
 
 ### Added
 
-- Use `pyproject.toml` file for dependencies management & to define `operon` command. 
-- `library search --query` params to use a dedicated new query when relaunching `search` command. 
-- Implement commands history logging into `data/<profile>/runs.json` for multi-commands (`search` or `snowball`) history search saving. 
-- Implement CLI interface (`main.py`) with `profile {init,list,use}` and `library {search,snowball,download,status}` subcommands.
-- Add multi-project workspace management (`src/profiles.py`) with TOML syntax validation on init, isolated `data/<profile>/` storage, and `data/.active_profile` persistence.
-- Add `OperonContext`, `SearchConfig`, and `SnowballConfig` dataclasses (`src/config.py`) injected into LangGraph nodes via `Runtime[OperonContext]`.
-- Add `build_llm()` factory (`src/models.py`) with pre-flight HTTP healthcheck and model verification for Tailscale-hosted Ollama instances.
-- Wire complete `build_snowball_graph()` pipeline (`fetch_refs -> filter -> read -> save_index`) sharing ingestion nodes with `build_search_graph()`.
-- Implement batch OpenAlex outbound reference extraction (`fetch_references_batch_openalex`) and mixed ID/PMID hydration (`fetch_articles_by_ids`) in `src/library/providers.py`.
-- Implement `node_fetch_refs` for co-citation ranking and candidate hydration in `src/library/nodes.py`.
-- Implement `get_min_scored_articles()` in `src/library/storage.py` using Pydantic `ArticleMeta.model_validate()`.
-- Write benchmark plotting script using Matplotlib & PDF output from existing generated JSON benchmark file.
-- Add `matplotlib` to Python environment for benchmark plotting.
-- Add benchmark script for Qwen model on articles evaluation.
-- Use new `history.json` database for rejected articles saving:
-  - Load `history.json` while filtering articles to prevent unnecessary LLM calls.
-  - Save `history.json` with LLM rejected articles while indexing database.
-- `OperonLogger.reading_progress()` and `OperonLogger.article()` for single-line article reading progress display.
-- Branch LLM on query generation from extracted keywords.
-- First working LangGraph loop (`nodes.py`, `state.py`, `providers.py`).
+- **Packaging & CLI (`pyproject.toml`, `main.py`)**:
+  - Added `pyproject.toml` for dependency management and global `operon` CLI entrypoint.
+  - Implemented `profile {init,list,use}` and `library {search,snowball,status,export}` subcommands (with `download` scaffolded).
+  - Added `library search --query` flag to run an ad-hoc query without modifying the profile TOML.
+  - Added `library export` command to export curated articles (`index.json`) to BibTeX (`.bib`) for Zotero.
+- **Multi-Project Workspaces (`src/profiles.py`, `src/config.py`)**:
+  - Implemented isolated profile management with `data/profiles/<profile>.toml`, TOML syntax validation on init, `data/<profile>/` storage, and `data/.active_profile` tracking.
+  - Added `OperonContext`, `SearchConfig`, and `SnowballConfig` dataclasses injected into LangGraph nodes via `Runtime[OperonContext]`.
+  - Implemented run history logging in `data/<profile>/runs.json` for `search` and `snowball` executions.
+- **Local & Remote LLM Inference (`src/models.py`)**:
+  - Added `build_llm()` factory with pre-flight HTTP healthcheck and model availability verification for local or Tailscale-hosted Ollama servers.
+- **LangGraph Discovery Pipelines (`src/library/`)**:
+  - Built cyclic Boolean query exploration graph (`build_search_graph()`) with dynamic LLM query generation grounded on extracted keywords.
+  - Built linear co-citation expansion graph (`build_snowball_graph()`) sharing ingestion nodes (`filter -> read -> save_index`) with `build_search_graph()`.
+  - Implemented batch OpenAlex outbound reference extraction (`fetch_references_batch_openalex`) and mixed ID/PMID hydration (`fetch_articles_by_ids`) in `providers.py`.
+  - Implemented `node_fetch_refs` for co-citation ranking and candidate hydration in `nodes.py`.
+  - Implemented `get_min_scored_articles()` in `storage.py` using Pydantic `ArticleMeta.model_validate()`.
+- **Persistent Storage & Logging**:
+  - Added `history.json` database to cache rejected articles and prevent redundant LLM evaluations across runs.
+  - Added `OperonLogger.reading_progress()` and `OperonLogger.article()` for single-line article evaluation progress display.
+- **Documentation & Benchmarks**:
+  - Restructured documentation into `README.md` (overview & quickstart), `CLI.md` (command & TOML reference), `GUIDE.md` (non-technical SOP), and `ARCHITECTURE.md` (LangGraph & provider architecture).
+  - Added Qwen evaluation benchmark script and Matplotlib PDF plotting script.
 
 ### Changed
 
-- Put all LLM prompt into .toml config file. 
-- Replace global `config.py` constants with dependency injection through LangGraph `context_schema=OperonContext`.
-- Refactor graph states into `FetchState` and `SnowballState` inheriting from `BaseLibraryState` so ingestion nodes (`filter`, `read`, `save_index`) can be shared across independent graphs.
-- Modularize `library` package (`graphs.py`, `llm_tasks.py`, `nodes.py`, `providers.py`, `state.py`, `storage.py`).
+- Externalized all LLM prompts (`context`, `evaluation`, `query_generation`) into `data/profiles/<profile>.toml`.
+- Replaced global `config.py` constants with dependency injection via LangGraph `context_schema=OperonContext`.
+- Refactored graph states into `FetchState` and `SnowballState` inheriting from `BaseLibraryState` so core ingestion nodes can be reused across graphs.
+- Modularized the `library` package (`graphs.py`, `llm_tasks.py`, `nodes.py`, `providers.py`, `state.py`, `storage.py`).
 
 ### Fixed
 
-- Fix a division per zero in `library status` command. 
-- Fix `yield_pct` display error on `library status` command. 
-- Fix `runs.json` saves fatal error on `library snowball` command
-- Put correct `n_iter` number into final cycle CLI display. 
-- Add `n_iter == max_iter` check into `route_after_filter` route node to prevent non-stopping graph when no new articles are found. 
-
-
+- Fixed division by zero in `library status` on empty corpora.
+- Fixed `yield_pct` display formatting error in `library status`.
+- Fixed fatal error when saving `runs.json` during `library snowball`.
+- Fixed incorrect `n_iter` value in the final cycle CLI display.
+- Added `n_iter == max_iter` guard in `route_after_filter` to prevent infinite loops when no new articles are found.
