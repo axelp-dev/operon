@@ -1,97 +1,60 @@
 # Operon
 
-**Operon** is an open-source, modular multi-agent LangGraph-based system to automate scientific literature research and experimental methodology testing.
+**Operon** is an open-source, modular LangGraph-based CLI tool that automates scientific literature discovery and triage using local or lab-hosted LLMs (Ollama).
 
-## Key Features (Library Module)
+It separates **lightweight metadata exploration** (searching APIs, scoring abstracts `0–5`, expanding via co-citations) from **full-text ingestion**, so you build a clean, reproducible corpus before downloading heavy PDFs.
 
-- **Multi-Project Profiles & CLI:** Manage isolated research workspaces (`operon profile init`, `list`, `use`), each with its own TOML configuration (`data/profiles/<profile>.toml`) and storage directory (`data/<profile>/`).
-- **Tailscale-Ready Remote GPU Inference:** Connects directly to local or remote Ollama servers over an encrypted Tailscale network via `~/.config/operon/config.toml` with pre-flight endpoint and model validation.
-- **Dual Discovery Pipelines (Search & Snowball):** Combines cyclic LLM-driven Boolean query expansion (`build_search_graph`) with co-citation reference mining (`build_snowball_graph`) to surface foundational papers cited across top-scoring articles.
-- **Multi-Provider Resilient Search:** Queries **Europe PMC**, **NCBI PubMed (E-utilities)**, and **OpenAlex** with automatic failover against HTTP `503` errors and network timeouts.
-- **Local-First Semantic Evaluation:** Uses local Ollama models (`qwen2.5:3b` / `qwen3:4b`) with Pydantic structured outputs (`ArticleEvaluation`) to score abstracts (`0–5`) and reject non-human or off-topic studies before downloading heavy full-text files.
-- **Dynamic Query Generation:** Synthesizes new broad Boolean search queries using local LLM calls grounded on top-scoring articles and extracted keywords.
-- **Zero-Duplication Indexing & History:** Deduplicates candidates against session query history (`seen_queries`), persistent accepted storage (`data/index.json`), and persistent rejection cache (`data/history.json`).
-- **Structured Scoped Logging:** Provides color-coded, single-line console progress updates alongside full `DEBUG`-level execution logs in `data/operon.log`.
+## Key Features
 
-## Project Structure
+- **Multi-Project Workspaces:** Isolated TOML profiles (`data/profiles/<profile>.toml`) and storage directories (`data/<profile>/`) for each research topic.
+- **Dual Discovery Pipelines:** Cyclic Boolean query expansion (`search`) and backward co-citation mining (`snowball`).
+- **Multi-Provider Resilient Search:** Queries **Europe PMC**, **NCBI PubMed**, and **OpenAlex** with automatic fallback.
+- **Local & Tailscale-Ready Inference:** Runs on local or remote GPU Ollama servers over Tailscale with structured Pydantic outputs (`ArticleEvaluation`).
+- **Zero-Duplication Tracking:** Persists accepted papers (`index.json`), rejected papers (`history.json`), and run metrics (`runs.json`).
+- **Zotero-Ready Export:** Exports curated articles directly to BibTeX (`.bib`).
 
-```text
-.
-├── ARCHITECTURE.md
-├── CHANGELOG.md
-├── CLI.md
-├── data
-│   ├── .active_profile
-│   ├── <profile-name>
-|   │   ├── index.json
-|   │   ├── history.json
-|   │   ├── runs.json
-|   │   └── operon.log
-│   └── profiles
-|   │   └── <profile-name>.toml
-├── langgraph.json
-├── pyproject.toml
-├── main.py
-├── README.md
-├── requirements.txt
-└── src
-    ├── __init__.py
-    ├── config.py
-    ├── library
-    │   ├── graphs.py
-    │   ├── llm_tasks.py
-    │   ├── nodes.py
-    │   ├── providers.py
-    │   ├── state.py
-    │   └── storage.py
-    ├── logger.py
-    ├── profiles.py
-    └── models.py
-```
+## Quick Start
 
-## Prerequisites & Setup
+### Prerequisites
+- Python 3.12+
+- An accessible Ollama instance (local or remote over Tailscale) with a calibrated model (e.g. `qwen2.5:7b` or `qwen2.5:14b`):
+  ```bash
+  ollama pull qwen2.5:7b
+  ```
 
-* Python 3.12+ and a local Ollama instance running on macOS or Linux.
-* Pull a lightweight local model calibrated for structured JSON output (on local or remote machine): 
-
+### Installation
 ```bash
-ollama pull qwen2.5:3b
-```
-
-* Create and activate the virtual environment, then install dependencies:
-
-```bash
-python -m venv .venv 
-source .venv/bin/activate 
+python -m venv .venv
+source .venv/bin/activate
 pip install -e .
 ```
 
-* Configure your global Ollama endpoint in `~/.config/operon/config.toml`:
+### Configuration
+Create `~/.config/operon/config.toml` to point to your Ollama server:
 ```toml
 [llm]
-base_url = "http://<remote-server-ip>:11434"  # Tailscale IP or http://localhost:11434
+base_url = "http://localhost:11434"  # or Tailscale IP of your lab GPU server
 model = "qwen2.5:7b"
 ```
 
-
-## CLI Usage
-
-Initialize a CLI research profile for each project (open `$EDITOR` to customize prompts and library search / snowball params, then creates `data/<profile>`): 
+### First Run
 ```bash
-operon profile init mada-popgen 
-operon profile list
-```
+# 1. Create and configure a research profile
+operon profile init my-topic
 
-Run cyclic Boolean literature discovery on the active profile:
-```bash
-operon library search 
-```
+# 2. Run cyclic literature discovery
+operon library search
 
-Expand your corpus using backward co-citation snowballing from top-scoring articles:
-```bash 
+# 3. Expand with co-cited foundational papers
 operon library snowball
+
+# 4. Check corpus progress and export to BibTeX
+operon library status
+operon library export
 ```
 
-Curated articles, evaluation scores, reasoning, and extracted keywords are incrementally saved to `data/index.json`, while rejected candidates are cached in `data/history.json` to avoid redundant LLM evaluations across runs.
+## Documentation
 
-See CLI_PROFILES.md for full CLI options, profile TOML anatomy, and Git/LFS collaboration workflows, and ARCHITECTURE.md for internal LangGraph design.
+- **[GUIDE.md](GUIDE.md)** — Step-by-step SOP to start a new research project (no deep technical background required).
+- **[CLI.md](CLI.md)** — Complete CLI reference, TOML configuration anatomy, and Tailscale remote GPU setup.
+- **[ARCHITECTURE.md](ARCHITECTURE.md)** — Internal LangGraph topology, state schemas, and provider design.

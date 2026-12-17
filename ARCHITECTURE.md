@@ -12,11 +12,12 @@ Core design principles:
 4. **Immutable Runtime Context (`OperonContext`):** Project configurations, LLM clients, loggers, and workspace paths are injected via LangGraph's `Runtime[OperonContext]` mechanism rather than global module variables.
 5. **Multi-Project Workspace Isolation:** Each research project maintains its own TOML profile (`data/profiles/<profile>.toml`) and isolated storage directory (`data/<profile>/`).
 
-```text 
+```text
 .
 ├── ARCHITECTURE.md
 ├── CHANGELOG.md
 ├── CLI.md
+├── GUIDE.md
 ├── data
 │   ├── .active_profile       # Ignored by Git; stores active project slug
 │   ├── profiles
@@ -24,12 +25,13 @@ Core design principles:
 │   └── <profile>
 │       ├── history.json      # Rejected articles cache (Git-tracked)
 │       ├── index.json        # Accepted articles metadata (Git-tracked)
-│       ├── runs.json         # Runs history with timestamps and runs types
+│       ├── runs.json         # Run history with timestamps, models, and metrics
 │       ├── operon.log        # Execution logs (Git-ignored)
 │       ├── pdf/              # Full-text PDFs (Git LFS)
 │       └── xml/              # Full-text JATS XML (Git LFS)
 ├── langgraph.json
 ├── main.py                   # CLI entrypoint (argparse)
+├── pyproject.toml            # Packaging & `operon` CLI entrypoint
 ├── README.md
 ├── requirements.txt
 └── src
@@ -44,37 +46,37 @@ Core design principles:
         ├── nodes.py          # LangGraph nodes & conditional routers
         ├── providers.py      # Europe PMC, NCBI PubMed & OpenAlex clients
         ├── state.py          # TypedDict states & Pydantic v2 domain models
-        └── storage.py        # JSON database I/O & score queries Operon — System Architecture (`library` Module)
+        └── storage.py        # JSON database I/O & score queries
 ```
 
 ### Transverse Modules (`src/`)
 
-Despite a strict & modular architecture, some modules are stored directly in `str/` folders because their define more global configs:
-- `src/profiles.py`: Manages project profiles in `data/profiles/*.toml`, active profile tracking (data/.active_profile), interactive `$EDITOR` initialization with TOML syntax validation (tomllib), and runtime loading of `~/.config/operon/config.toml`.
-- **`src/config.py`**: Centralizes filesystem paths (`DATA_DIR`, `INDEX_PATH`, `HISTORY_PATH`), HTTP `HEADERS`, and the research `CONTEXT` prompt.
-- **`src/models.py`**: Configures local `ChatOllama` model instances (`qwen_llm`, `qwen_llm_25`) with bounded context windows (`num_ctx`) and timeouts.
-- **`src/logger.py`**: Provides a singleton `OperonLogger` (`log`) with scope-aligned ANSI console formatting (`SEARCH`, `FILTER`, `READ`, `INDEX`, `QUERY`, `WARN`, `INFO`), single-line progress updates (`\r`) during LLM evaluation, and full `DEBUG`-level file logging (`data/operon.log`).
+Despite a strict and modular architecture, some modules are stored directly in `src/` because they define global infrastructure and shared utilities:
+- **`src/profiles.py`**: Manages project profiles in `data/profiles/*.toml`, active profile tracking (`data/.active_profile`), interactive `$EDITOR` initialization with TOML syntax validation (`tomllib`), and runtime loading of `~/.config/operon/config.toml`.
+- **`src/config.py`**: Defines the `OperonContext`, `SearchConfig`, and `SnowballConfig` dataclasses, shared filesystem roots (`DATA_DIR`), and HTTP `HEADERS`.
+- **`src/models.py`**: Provides the `build_llm()` factory to instantiate `ChatOllama` clients from `~/.config/operon/config.toml` with pre-flight endpoint and model validation, bounded context windows (`num_ctx`), and timeouts.
+- **`src/logger.py`**: Provides a singleton `OperonLogger` (`log`) with scope-aligned ANSI console formatting (`SEARCH`, `FILTER`, `READ`, `INDEX`, `QUERY`, `WARN`, `INFO`), single-line progress updates (`\r`) during LLM evaluation, and full `DEBUG`-level file logging (`data/<profile>/operon.log`).
 
 ## 2. State Management (`src/library/state.py`)
 
-LangGraph & LangChain library build pipeline graphs using states objects which defines the current state of the graph. Each node can modify the current state by returning a dictionnary of changes. 
-In this project, we separate the graph's immutable configuration (`OperonContext`) from the graph's state (`BaseLibraryState`). The first handles all the graphs and library initial configuration and the selected profile, whereas the second contains all the processed articles during the loop execution. 
+LangGraph builds pipeline graphs using state objects that define the current execution state. Each node modifies the state by returning a dictionary of updates.
+In this project, the graph's immutable configuration (`OperonContext`) is decoupled from the mutable execution state (`BaseLibraryState`). The former holds the profile settings and instantiated clients, while the latter tracks the articles processed during a run.
 
 ### Runtime Configuration (`OperonContext` — `src/config.py`)
 
-Immutable execution parameters and instantiated clients are decoupled from graph states and injected into every node via LangGraph's `Runtime[OperonContext]`:
+Immutable execution parameters and instantiated clients are injected into every node via LangGraph's `Runtime[OperonContext]`:
 
 - **`OperonContext`**:
   - `profile_name` (`str`) & `data_dir` (`Path`): Active project slug and isolated workspace directory (`data/<profile>/`), exposing `.index_path`, `.history_path`, and `.log_path`.
-  - `context_prompt` (`str`): Domain-specific evaluation prompt loaded from `data/profiles/<profile>.toml`.
+  - `prompts` / `context_prompt`: Domain-specific prompt templates (`context`, `evaluation`, `query_generation`) loaded from `data/profiles/<profile>.toml`.
   - `llm` (`ChatOllama`) & `log` (`OperonLogger`): Pre-configured model client and scoped logger instances.
-  - `model_name` (`str`) : Ollama model description for `runs.json` history dump. 
+  - `model_name` (`str`): Ollama model identifier recorded in `data/<profile>/runs.json`.
   - `search` (`SearchConfig`): Holds `max_results`, `max_iter`, `min_score`, `stop_keywords`, and `seed_queries`.
   - `snowball` (`SnowballConfig`): Holds `min_score`, `min_refs`, and `max_selected`.
 
 ### Graph States (`BaseLibraryState`, `FetchState`, `SnowballState` — `src/library/state.py`)
 
-All graph states are immutable `TypedDict` schemas inheriting from a shared `BaseLibraryState` so core ingestion nodes can be reused across independent pipelines without state conversion:
+All graph states are `TypedDict` schemas inheriting from a shared `BaseLibraryState` so core ingestion nodes can be reused across independent pipelines without state conversion:
 
 - **`BaseLibraryState` (Shared Ingestion Buffers):**
   - `raw_candidates` (`list[dict]`): Transient buffer holding raw `ArticleMeta` dicts fetched during the current step.
@@ -125,13 +127,12 @@ The `library` module exposes two independent compiled graphs in `src/library/gra
   (no)                 │                                │
    │                   │                                │
    ▼                   │                                │
-(build_queries: excl. history.json) ──[0 queries]───────┘
+(build_queries: excl. seen_queries) ──[0 queries]───────┘
    │                                                    │
 [has queries] ──────────────────────────────────────────┘
 ```
 
-
-2. **Snowball Graph (`build_snowball_graph`):** A linear backward-citation expansion pipeline (`START -> fetch_refs -> filter -> read -> save_index -> END`) that mines outbound references from top-scored articles in `data/index.json`, retains co-cited foundational works, and feeds them into the standard curation pipeline.
+2. **Snowball Graph (`build_snowball_graph`):** A linear backward-citation expansion pipeline (`START -> fetch_refs -> filter -> read -> save_index -> END`) that mines outbound references from top-scored articles in `data/<profile>/index.json`, retains co-cited foundational works, and feeds them into the standard curation pipeline.
 
 ```text
 [START]
@@ -155,12 +156,12 @@ The `library` module exposes two independent compiled graphs in `src/library/gra
 ### Nodes (`src/library/nodes.py`)
 
 1. **`search` (`node_search`)**: Pops `next_queries[0]`, queries scientific providers with sequential fallback, populates `raw_candidates`, appends the query to `seen_queries`, and increments `n_iter`.
-2. **`filter` (`node_filter_existing_articles`)**: Loads both `data/index.json` and `data/history.json` via `src/library/storage.py` (`_load_json_database`) and discards any candidate whose `pmid` already exists in either store, flushing `raw_candidates` into `new_articles`.
-3. **`read` (`node_read_articles`)**: Invokes `parse_article()` (`src/library/llm_tasks.py`) on each candidate in `new_articles`. Articles scoring `>= 3` are kept in `new_articles` (`status="accepted_pending_download"`), while lower-scoring articles are routed to `rejected_articles` (`status="rejected"`).
-4. **`save_index` (`node_save_index`)**: Upserts accepted `ArticleMeta` records into `data/index.json` and rejected records into `data/history.json` keyed by `pmid`.
+2. **`filter` (`node_filter_existing_articles`)**: Loads both `data/<profile>/index.json` and `data/<profile>/history.json` via `src/library/storage.py` (`_load_json_database`) and discards any candidate whose `pmid` already exists in either store, flushing `raw_candidates` into `new_articles`.
+3. **`read` (`node_read_articles`)**: Invokes `parse_article()` (`src/library/llm_tasks.py`) on each candidate in `new_articles`. Articles scoring `>= runtime.context.search.min_score` are kept in `new_articles` (`status="accepted_pending_download"`), while lower-scoring articles are routed to `rejected_articles` (`status="rejected"`).
+4. **`save_index` (`node_save_index`)**: Upserts accepted `ArticleMeta` records into `data/<profile>/index.json` and rejected records into `data/<profile>/history.json` keyed by `pmid`.
 5. **`generate_queries` (`node_build_queries_llm`)**: Calls `generate_llm_queries()` (`src/library/llm_tasks.py`) to synthesize new broad Boolean queries (at most two `AND` clauses, no field prefixes) from top-scoring articles (`score >= 4`) while deduplicating against `seen_queries`.
 6. **`download` (`node_download`)**: Standalone node invoking `download_pmc_assets` for accepted articles with a `pmcid` (implemented in `nodes.py`, decoupled from the main search loop).
-7. **`fetch_refs` (`node_fetch_refs`)**: Loads top-scoring seed articles (`score >= min_score`, capped at `max_selected`) from `data/index.json` via `get_min_scored_articles()`, retrieves their outbound cited references in batch (`fetch_references_batch_openalex` with `fetch_article_references` fallback), ranks references by co-citation frequency (`>= min_refs`), and hydrates the top candidates into `raw_candidates` via `fetch_articles_by_ids()`.
+7. **`fetch_refs` (`node_fetch_refs`)**: Loads top-scoring seed articles (`score >= min_score`, capped at `max_selected`) from `data/<profile>/index.json` via `get_min_scored_articles()`, retrieves their outbound cited references in batch (`fetch_references_batch_openalex` with `fetch_article_references` fallback), ranks references by co-citation frequency (`>= min_refs`), and hydrates the top candidates into `raw_candidates` via `fetch_articles_by_ids()`.
 
 ## 4. External Data Providers (`src/library/providers.py`)
 
@@ -172,7 +173,6 @@ All search tools normalize heterogeneous API payloads into `ArticleMeta.model_du
 | 2 | **NCBI PubMed** | `esearch.fcgi` + `efetch.fcgi` (XML) | Fallback on HTTP 503 / timeout; parses JATS/PubMed XML via `xml.etree.ElementTree`. |
 | 3 | **OpenAlex** | `https://api.openalex.org/works` (`filter=is_oa:true`) | High-availability fallback; reconstructs full abstracts from inverted word indices. |
 
-
 Full-text retrieval (`download_pmc_assets`) is implemented as a standalone `@tool` accepting `pmid`, `pmcid`, `PDF_DIR`, `XML_DIR`, `HEADERS`, and optional `doi`, targeting Europe PMC (`fullTextPDF` / `fullTextXML`) with an **Unpaywall API** fallback via DOI.
 
 ### Citation & Hydration Endpoints (`src/library/providers.py`)
@@ -180,18 +180,17 @@ Full-text retrieval (`download_pmc_assets`) is implemented as a standalone `@too
 - **Batch Outbound References (`fetch_references_batch_openalex`)**: Resolves `referenced_works` (`W...` IDs) for up to 50 seed articles in a single HTTP request via DOI batching (with PMID batch fallback), falling back per-article to `OpenAlex -> NCBI PubMed (elink) -> Europe PMC (/references)`.
 - **Batch Candidate Hydration (`fetch_articles_by_ids`)**: Hydrates mixed lists of OpenAlex Work IDs (`W...`) and numeric PMIDs into normalized `ArticleMeta` records ready for deduplication and LLM evaluation.
 
-
 ## 5. Integration into the Global Operon System
 
-Within the broader Operon architecture, `data/index.json` and `data/xml/` act as the **clean interface boundary** between the `library` module and downstream reasoning agents:
+Within the broader Operon architecture, `data/<profile>/index.json` and `data/<profile>/xml/` act as the **clean interface boundary** between the `library` module and downstream reasoning agents:
 
-1. **Module 1 (`library` — Current):** Queries biomedical APIs, executes the LangGraph semantic filtering and query expansion loop, and persists curated metadata (`data/index.json`) and rejection history (`data/history.json`).
-2. **Module 2 (`ingestion` — Planned):** Consumes `data/index.json` and parses JATS XML / PDF files into structured section-level chunks (Methods, Cohorts, Bioinformatic Tools) stored in a vector/structured database.
-3. **Module 3 (`synthesis` — Planned):** Downstream reasoning agents query the ingested knowledge base to recommend statistical methods and bioinformatic pipelines for Malagasy human population genomic datasets.
+1. **Module 1 (`library` — Current):** Queries biomedical APIs, executes the LangGraph semantic filtering and query expansion loop, and persists curated metadata (`data/<profile>/index.json`), rejection history (`data/<profile>/history.json`), and run metrics (`data/<profile>/runs.json`).
+2. **Module 2 (`ingestion` — Planned):** Consumes `data/<profile>/index.json` and parses JATS XML / PDF files into structured section-level chunks (Methods, Cohorts, Bioinformatic Tools) stored in a vector/structured database.
+3. **Module 3 (`synthesis` — Planned):** Downstream reasoning agents query the ingested knowledge base to recommend statistical methods and bioinformatic pipelines tailored to the active research project.
 
 ```text
 [Module 1: library (Current)]
-  Web APIs ──► LangGraph Filter & Query Loop ──► data/index.json + data/xml/
+  Web APIs ──► LangGraph Filter & Query Loop ──► data/<profile>/index.json + xml/
                                                         │
 [Module 2: ingestion (Planned)]                         ▼
   JATS XML / PDF Parser ──► Methods, Tools & Cohort Extraction ──► Vector / Structured Store
@@ -199,3 +198,6 @@ Within the broader Operon architecture, `data/index.json` and `data/xml/` act as
 [Module 3: synthesis (Planned)]                         ▼
   Experimental Design Agents ──► Bioinformatic Workflow & Statistical Recommendations
 ```
+````[cite: 4]
+
+Tu as maintenant tes quatre docs (`README.md`, `CLI.md`, `GUIDE.md` et `ARCHITECTURE.md`) cohérentes et alignées les unes avec les autres.
