@@ -39,6 +39,7 @@
 
 ### Fixed
 
+- Fix a division per zero in `library status` command. 
 - Fix `yield_pct` display error on `library status` command. 
 - Fix `runs.json` saves fatal error on `library snowball` command
 - Put correct `n_iter` number into final cycle CLI display. 

@@ -135,7 +135,10 @@ def cmd_library_status(args: argparse.Namespace) -> None:
         print(f"  {DIM}None runs recorded for this profile.{RESET}")
     else:
         for r in stats["recent_runs"]:
-            yield_pct = (r["accepted"] / r["candidated_evaluated"]) * 100
+            if r["candidated_evaluated"] != 0:
+                yield_pct = (r["accepted"] / r["candidated_evaluated"]) * 100
+            else:
+                yield_pct = 0
             print(
                 f"  • {r['timestamp']} | {r['command']:<8} | {r['model']:<12} | "
                 f"+{r['accepted']} kept / {r['candidated_evaluated']} eval ({yield_pct:.2f}%)"
