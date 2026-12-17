@@ -4,6 +4,7 @@
 .venv 
 /**/__pycache__
 pyrightconfig.json
+**/operon.egg-info
 
 # Library files
 data

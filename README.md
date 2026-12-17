@@ -23,13 +23,14 @@
 ├── data
 │   ├── .active_profile
 │   ├── <profile-name>
-    │   ├── index.json
-    │   ├── history.json
-    │   ├── runs.json
-    │   └── operon.log
+|   │   ├── index.json
+|   │   ├── history.json
+|   │   ├── runs.json
+|   │   └── operon.log
 │   └── profiles
-    │   └── <profile-name>.toml
+|   │   └── <profile-name>.toml
 ├── langgraph.json
+├── pyproject.toml
 ├── main.py
 ├── README.md
 ├── requirements.txt
@@ -62,7 +63,7 @@ ollama pull qwen2.5:3b
 ```bash
 python -m venv .venv 
 source .venv/bin/activate 
-pip install -r requirements.txt
+pip install -e .
 ```
 
 * Configure your global Ollama endpoint in `~/.config/operon/config.toml`:
@@ -77,18 +78,18 @@ model = "qwen2.5:7b"
 
 Initialize a CLI research profile for each project (open `$EDITOR` to customize prompts and library search / snowball params, then creates `data/<profile>`): 
 ```bash
-python main.py profile init mada-popgen 
-python main.py profile list
+operon profile init mada-popgen 
+operon profile list
 ```
 
 Run cyclic Boolean literature discovery on the active profile:
 ```bash
-python main.py library search 
+operon library search 
 ```
 
 Expand your corpus using backward co-citation snowballing from top-scoring articles:
 ```bash 
-python main.py library snowball
+operon library snowball
 ```
 
 Curated articles, evaluation scores, reasoning, and extracted keywords are incrementally saved to `data/index.json`, while rejected candidates are cached in `data/history.json` to avoid redundant LLM evaluations across runs.
