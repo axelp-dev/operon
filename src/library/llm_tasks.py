@@ -28,18 +28,22 @@ def generate_llm_queries(
         summaries = [
             f"- {art['title']}" for art in accepted_articles if art.get("evaluation")
         ]
-    prompt = f"""Based on these relevant human genetics articles we just found:
+    prompt = f"""Based on these relevant articles we just found:
 {chr(10).join(summaries[:8])}
 
-Generate {n_queries} broad Boolean search queries to discover MORE articles on human population genomics, admixture, and peopling history of Madagascar and the Indian Ocean.
+Generate {n_queries} distinct Boolean search queries for PubMed to discover MORE articles on this topic.
 
-Rules:
-1. Do NOT use field prefixes like TITLE: or ABSTRACT:. Use plain terms with uppercase AND / OR.
-2. Keep queries broad using at most TWO AND-clauses: (Geography) AND (Genetics/Population terms).
-   Good example: (Madagascar OR Malagasy) AND (admixture OR Austronesian OR Bantu OR haplogroup)
-   Good example: ("Indian Ocean" OR Comoros OR Madagascar) AND ("population genomics" OR "human migration" OR IBD)
-3. Focus ONLY on human populations and genomics.
-4. Do NOT repeat these already executed queries: {seen_queries}
+STRICT RULES:
+1. EVERY query MUST follow this exact template with parentheses around both sides:
+   (term1 OR term2) AND (term3 OR term4)
+2. Use ONLY real, complete English scientific words (e.g., "admixture", "ancestry", "haplogroup", "migration"). NEVER invent abbreviations like "POP GENO" or put a category header in ALL CAPS before AND.
+3. Do NOT use field prefixes like TITLE: or ABSTRACT:.
+4. Keep each OR-group to 2 or 3 terms maximum.
+5. Do NOT repeat these queries: {seen_queries}
+
+Good example: (Madagascar OR Malagasy) AND (admixture OR ancestry)
+Good example: (Austronesian OR Bantu) AND ("Indian Ocean" OR migration)
+Bad example: HUMAN POP GENO AND (Madagascar OR Malagasy)
 """
     planner_llm = llm.with_structured_output(QueryBatch)
     res = planner_llm.invoke(
