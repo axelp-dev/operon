@@ -37,6 +37,8 @@
 
 ### Fixed
 
+- Fix `yield_pct` display error on `library status` command. 
+- Fix `runs.json` saves fatal error on `library snowball` command
 - Put correct `n_iter` number into final cycle CLI display. 
 - Add `n_iter == max_iter` check into `route_after_filter` route node to prevent non-stopping graph when no new articles are found. 
 

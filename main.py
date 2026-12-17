@@ -88,6 +88,8 @@ def cmd_library_snowball(args: argparse.Namespace) -> None:
             "rejected_articles": [],
             "selected_articles": [],
             "raw_references": [],
+            "next_queries": [],
+            "seen_queries": [],
         },
         context=ctx,
     )
@@ -133,10 +135,10 @@ def cmd_library_status(args: argparse.Namespace) -> None:
         print(f"  {DIM}None runs recorded for this profile.{RESET}")
     else:
         for r in stats["recent_runs"]:
-            yield_pct = r["accepted"] / r["candidated_evaluated"]
+            yield_pct = (r["accepted"] / r["candidated_evaluated"]) * 100
             print(
                 f"  • {r['timestamp']} | {r['command']:<8} | {r['model']:<12} | "
-                f"+{r['accepted']} kept / {r['candidated_evaluated']} eval ({yield_pct:.4f}%)"
+                f"+{r['accepted']} kept / {r['candidated_evaluated']} eval ({yield_pct:.2f}%)"
             )
 
     # --- Top N articles ---
@@ -153,7 +155,7 @@ def cmd_library_status(args: argparse.Namespace) -> None:
     print(f"\n{BOLD}{YELLOW}Conseil pilotage :{RESET} ", end="")
     if high_seeds < 10:
         print("Peak kernel (<10 articles ≥ 4/5) -> launch 'operon library search'.")
-    elif last_run and last_run["command"] == "search" and last_run["yield_pct"] < 15.0:
+    elif last_run and last_run["command"] == "search" and yield_pct < 15.0:
         print("Search saturated (<15% yield) -> try 'operon library snowball'.")
     elif last_run and last_run["command"] == "snowball" and last_run["accepted"] == 0:
         print(

@@ -105,7 +105,6 @@ def node_search(state: FetchState, runtime: Runtime[OperonContext]) -> dict:
 
     # Get next query
     query = state["next_queries"][0]
-    remaining_queries = state["next_queries"][1:]
 
     results = []
     for provider_name, search_tool in SEARCH_PROVIDERS:
@@ -122,30 +121,9 @@ def node_search(state: FetchState, runtime: Runtime[OperonContext]) -> dict:
                 f"({provider_name}) Failed ({type(exc).__name__}), trying next provider..."
             )
 
-    # --- Save Query in runs.json ---
-    # Open data/<profile>/runs.json
-    runs = _load_json_database(runtime.context.runs_saves)
-    # Get next run key
-    run_key = len(runs.keys())
-    # Create dictionnary to dump
-    runs[run_key] = {
-        "timestamp": str(datetime.now())[:17],
-        "command": "search",
-        "query": query,
-        "model": runtime.context.model_name,
-        "candidated_evaluated": None,
-        "accepted": None,
-        "rejected": None,
-    }
-    # Dump content
-    runtime.context.runs_saves.write_text(
-        json.dumps(runs, indent=2, ensure_ascii=False), encoding="utf-8"
-    )
-
     return {
         "raw_candidates": results,
         "n_iter": state["n_iter"] + 1,
-        "next_queries": remaining_queries,
         "seen_queries": state["seen_queries"] + [query],
     }
 
@@ -169,10 +147,46 @@ def node_filter_existing_articles(
         if art["pmid"] not in index and art["pmid"] not in history:
             art["status"] = "pending_parsing"
             new_items.append(art)
+
+    # --- Save Query in runs.json (only for search command) ---
+    executed_query = None
+    if state.get("seen_queries"):
+        executed_query = state["seen_queries"][-1]
+    elif state.get("next_queries"):
+        executed_query = state["next_queries"][0]
+    remaining_queries = state["next_queries"][1:] if state.get("next_queries") else []
+
+    if executed_query is not None:
+        # --- Save Query in runs.json ---
+        runs = _load_json_database(runtime.context.runs_saves)
+        run_key = str(len(runs.keys()))
+        executed_query = (
+            state["seen_queries"][-1]
+            if state["seen_queries"]
+            else state["next_queries"][0]
+        )
+
+        is_empty = len(new_items) == 0
+        runs[run_key] = {
+            "timestamp": str(datetime.now())[:17],
+            "command": "search",
+            "query": executed_query,
+            "model": runtime.context.model_name,
+            "candidated_evaluated": 0 if is_empty else None,
+            "accepted": 0 if is_empty else None,
+            "rejected": 0 if is_empty else None,
+        }
+        remaining_queries = state["next_queries"][1:]
+
+        # Dump content
+        runtime.context.runs_saves.write_text(
+            json.dumps(runs, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
+
     runtime.context.log.filter(
         f"Keeping {len(new_items)} articles from {len(state['raw_candidates'])} raw candidates"
     )
-    return {"new_articles": new_items}
+    return {"new_articles": new_items, "next_queries": remaining_queries}
 
 
 def node_read_articles(
@@ -321,12 +335,9 @@ def node_download(state: FetchState, runtime: Runtime[OperonContext]) -> dict:
 
 def route_after_filter(state: FetchState, runtime: Runtime[OperonContext]) -> str:
     """Decide to continue download of not"""
-    if state["n_iter"] == state["max_iter"]:
-        runtime.context.log.info("max_iter reached")
-        return "end"
     if len(state["new_articles"]) > 0:
         return "read"
-    if len(state["next_queries"]) > 0:
+    if len(state["next_queries"]) > 0 and state["n_iter"] < state["max_iter"]:
         runtime.context.log.info("0 new articles, trying next queued query...")
         return "search"
     runtime.context.log.info("No new articles, trying next queued query...")

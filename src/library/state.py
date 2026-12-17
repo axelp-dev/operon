@@ -91,14 +91,13 @@ class BaseLibraryState(TypedDict):
     new_articles: list[dict]
     # Rejected articles -> to save in history.json
     rejected_articles: list[dict]
+    # --- Query Management ---
+    # Next queries in the stack to fetch
+    seen_queries: list[str]
+    next_queries: list[str]
 
 
 class FetchState(BaseLibraryState):
-    # --- Query Management ---
-    # Next queries in the stack to fetch
-    next_queries: list[str]
-    seen_queries: list[str]
-
     # Iterations management
     n_iter: int
     max_iter: int
