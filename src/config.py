@@ -31,6 +31,8 @@ class OperonContext:
     profile_name: str
     data_dir: Path
     context_prompt: str
+    evaluation_prompt: str
+    query_prompt: str
     llm: ChatOllama
     model_name: str
     log: OperonLogger
@@ -87,11 +89,12 @@ def load_operon_context(
     # Init logger
     log = OperonLogger()
     log.setup(log_file=folder / "operon.log")
-
     config = OperonContext(
         profile_name=profile_cfg["project"]["name"],
         data_dir=folder,
         context_prompt=profile_cfg["prompt"]["context"],
+        evaluation_prompt=profile_cfg["prompt"].get("evaluation", ""),
+        query_prompt=profile_cfg["prompt"].get("query_generation", ""),  # <-- ajouté
         llm=llm,
         model_name=global_cfg["llm"]["model"],
         log=log,

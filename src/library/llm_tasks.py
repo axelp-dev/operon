@@ -15,40 +15,40 @@ def generate_llm_queries(
     context: str,
     accepted_articles: list[dict],
     seen_queries: list[str],
+    query_prompt: str = "",
     n_queries: int = 3,
 ) -> list[str]:
-    """Asks LLM to build relevent queries from extracted keywords"""
+    """Asks LLM to build relevant queries from extracted keywords"""
 
     summaries = [
-        f"- {art['title']} (keywords: {', '.join(art['evaluation']['keywords'])})"
+        f"- {art['title']} (keywords: {', '.join(art['evaluation'].get('keywords', []))})"
         for art in accepted_articles
         if art.get("evaluation") and art["evaluation"]["score"] >= 4
     ]
     if not summaries:
         summaries = [
-            f"- {art['title']}" for art in accepted_articles if art.get("evaluation")
+            f"- {art['title']} (keywords: {', '.join(art['evaluation'].get('keywords', []))})"
+            for art in accepted_articles
+            if art.get("evaluation")
         ]
-    prompt = f"""Based on these relevant articles we just found:
-{chr(10).join(summaries[:8])}
 
-Generate {n_queries} distinct Boolean search queries for PubMed to discover MORE articles on this topic.
+    seen_block = (
+        "\n".join(f"- {q}" for q in seen_queries) if seen_queries else "None yet."
+    )
 
-STRICT RULES:
-1. EVERY query MUST follow this exact template with parentheses around both sides:
-   (term1 OR term2) AND (term3 OR term4)
-2. Use ONLY real, complete English scientific words (e.g., "admixture", "ancestry", "haplogroup", "migration"). NEVER invent abbreviations like "POP GENO" or put a category header in ALL CAPS before AND.
-3. Do NOT use field prefixes like TITLE: or ABSTRACT:.
-4. Keep each OR-group to 2 or 3 terms maximum.
-5. Do NOT repeat these queries: {seen_queries}
+    instructions = query_prompt.strip() or context
+    prompt = (
+        f"Based on these relevant articles we just found:\n"
+        f"{chr(10).join(summaries[:8])}\n\n"
+        f"Already executed queries (DO NOT repeat or make trivial variations of these):\n"
+        f"{seen_block}\n\n"
+        f"Generate {n_queries} new distinct Boolean search queries."
+    )
 
-Good example: (Madagascar OR Malagasy) AND (admixture OR ancestry)
-Good example: (Austronesian OR Bantu) AND ("Indian Ocean" OR migration)
-Bad example: HUMAN POP GENO AND (Madagascar OR Malagasy)
-"""
     planner_llm = llm.with_structured_output(QueryBatch)
     res = planner_llm.invoke(
         [
-            SystemMessage(content=context),
+            SystemMessage(content=f"{context}\n\n{instructions}".strip()),
             HumanMessage(content=prompt),
         ]
     )
@@ -58,18 +58,21 @@ Bad example: HUMAN POP GENO AND (Madagascar OR Malagasy)
     return [q.strip() for q in batch.queries if q.strip().lower() not in seen_norm]
 
 
-def parse_article(llm: ChatOllama, context: str, article_str: str) -> ArticleEvaluation:
-    """Parse article using Ollama and return ArticleEvaluation
-    object"""
-    # Devine output format - ArticleEvaluation
-    # evaluator_llm = qwen_llm.with_structured_output(ArticleEvaluation)
+def parse_article(
+    llm: ChatOllama,
+    context: str,
+    article_str: str,
+    evaluation_prompt: str = "",
+) -> ArticleEvaluation:
+    """Parse article using Ollama and return ArticleEvaluation object"""
     evaluator_llm = llm.with_structured_output(ArticleEvaluation)
-    # Build prompt using CONTEXT and article_str content
+
+    system_content = f"{context}\n\n{evaluation_prompt}".strip()
     messages = [
-        SystemMessage(content=context),
+        SystemMessage(content=system_content),
         HumanMessage(content=f"Evaluate this article metadata:\n{article_str[:3000]}"),
     ]
-    # Call the llm
+
     eval = evaluator_llm.invoke(messages)
     if isinstance(eval, dict):
         return ArticleEvaluation.model_validate(eval)

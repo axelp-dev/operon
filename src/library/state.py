@@ -13,7 +13,7 @@ class ArticleEvaluation(BaseModel):
     score: int = Field(
         ge=0,
         le=5,
-        description="Relevance score from 0 (unrelated/non-human) to 5 (directly studies Malagasy human population genomics).",
+        description="Relevance score from 0 (unrelated) to 5 (directly matches the target research topic).",
     )
     keywords: list[str] = Field(
         default_factory=list,
@@ -21,7 +21,7 @@ class ArticleEvaluation(BaseModel):
     )
     reasoning: str = Field(
         max_length=350,
-        description="2-sentence analysis explaining whether the study deals with human population genetics/genomics, Madagascar/Malagasy ancestry, or relevant statistical genomics methods.",
+        description="2-sentence analysis explaining whether the study matches the research topic and evaluation criteria.",
     )
 
 
@@ -63,7 +63,7 @@ class QueryBatch(BaseModel):
     LLM from extratected keyword"""
 
     queries: list[str] = Field(
-        description="3 distinct Boolean search queries for Europe PMC targeting human population genetics of Madagascar."
+        description="3 distinct Boolean search queries targeting the research topic defined in the system prompt."
     )
 
 
@@ -91,10 +91,11 @@ class BaseLibraryState(TypedDict):
     new_articles: list[dict]
     # Rejected articles -> to save in history.json
     rejected_articles: list[dict]
+
     # --- Query Management ---
     # Next queries in the stack to fetch
-    seen_queries: list[str]
     next_queries: list[str]
+    seen_queries: list[str]
 
 
 class FetchState(BaseLibraryState):

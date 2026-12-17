@@ -11,10 +11,28 @@ You are evaluating scientific abstracts for a research project on human populati
 Rate the relevance of each article from 0 to 5 using these calibration examples:
 - Score 5: "Genome-wide analysis of Malagasy populations reveals Austronesian and Bantu admixture" -> Human population genetics of Madagascar.
 - Score 4: "Population genomics of Austronesian expansion across Island Southeast Asia and the Indian Ocean" -> Regional human migration/admixture directly linked to Madagascar.
-- Score 3: "Inferring complex admixture history -> Population genomics methods applicable to human ancestry.
+- Score 3: "Inferring complex admixture history" -> Population genomics methods applicable to human ancestry.
 - Score 0: "Phylogeography of Malagasy frogs / lemurs / malaria parasites / livestock" -> Non-human organisms, ecology, or clinical medicine.
 
 Extract 3 to 5 concise English scientific keywords if score >= 3.
+"""
+
+evaluation = """
+Strictly return the structured evaluation for this abstract:
+- score: integer from 0 (unrelated/non-human) to 5 (directly studies the core topic).
+- keywords: 3 to 5 concise English scientific keywords if relevant, otherwise empty list.
+- reasoning: 2-sentence analysis explaining whether the study matches the target topic and criteria above.
+"""
+
+query_generation = """
+Generate 3 broad Boolean search queries to discover MORE articles on human population genomics, admixture, and peopling history of Madagascar and the Indian Ocean.
+
+Rules:
+1. Do NOT use field prefixes like TITLE: or ABSTRACT:. Use plain terms with uppercase AND / OR.
+2. Keep queries broad using at most TWO AND-clauses: (Geography) AND (Genetics/Population terms).
+   Good example: (Madagascar OR Malagasy) AND (admixture OR Austronesian OR Bantu OR haplogroup)
+   Good example: ("Indian Ocean" OR Comoros OR Madagascar) AND ("population genomics" OR "human migration" OR IBD)
+3. Focus ONLY on human populations and genomics.
 """
 
 [search]

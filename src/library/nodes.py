@@ -213,7 +213,10 @@ def node_read_articles(
 
             # Call the tool
             eval = parse_article(
-                runtime.context.llm, runtime.context.context_prompt, article_str
+                llm=runtime.context.llm,
+                context=runtime.context.context_prompt,
+                article_str=article_str,
+                evaluation_prompt=runtime.context.evaluation_prompt,
             )
             keep = eval.score >= runtime.context.search.min_score
             runtime.context.log.article(i, total, uid, eval.score, keep)
@@ -284,8 +287,15 @@ def node_build_queries_llm(state: FetchState, runtime: Runtime[OperonContext]) -
 
     runtime.context.log.query("Building queries with LLM...")
 
+    if not state["new_articles"]:
+        runtime.context.log.info(
+            "No accepted articles in this wave, skipping LLM query generation."
+        )
+        return {"next_queries": state["next_queries"]}
+
     new_queries = generate_llm_queries(
         context=runtime.context.context_prompt,
+        query_prompt=runtime.context.query_prompt,
         llm=runtime.context.llm,
         accepted_articles=state["new_articles"],
         seen_queries=state["seen_queries"],

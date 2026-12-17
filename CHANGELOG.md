@@ -32,6 +32,7 @@
 
 ### Changed
 
+- Put all LLM prompt into .toml config file. 
 - Replace global `config.py` constants with dependency injection through LangGraph `context_schema=OperonContext`.
 - Refactor graph states into `FetchState` and `SnowballState` inheriting from `BaseLibraryState` so ingestion nodes (`filter`, `read`, `save_index`) can be shared across independent graphs.
 - Modularize `library` package (`graphs.py`, `llm_tasks.py`, `nodes.py`, `providers.py`, `state.py`, `storage.py`).
