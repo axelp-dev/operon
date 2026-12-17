@@ -9,6 +9,7 @@
 
 ### Added
 
+- `library search --query` params to use a dedicated new query when relaunching `search` command. 
 - Implement commands history logging into `data/<profile>/runs.json` for multi-commands (`search` or `snowball`) history search saving. 
 - Implement CLI interface (`main.py`) with `profile {init,list,use}` and `library {search,snowball,download,status}` subcommands.
 - Add multi-project workspace management (`src/profiles.py`) with TOML syntax validation on init, isolated `data/<profile>/` storage, and `data/.active_profile` persistence.

@@ -53,12 +53,14 @@ def cmd_profile_list(args: argparse.Namespace) -> None:
 def cmd_library_search(args: argparse.Namespace) -> None:
     # Init OperonConfig
     ctx = load_operon_context(profile_override=args.profile, max_iter=args.max_iter)
+    # Get init query
+    init_queries = [args.query] if args.query else list(ctx.search.seed_queries)
 
     # Build graph
     fetch_graph = build_search_graph()
     fetch_graph.invoke(
         {
-            "next_queries": [ctx.search.seed_queries[0]],
+            "next_queries": init_queries,
             "seen_queries": [],
             "raw_candidates": [],
             "new_articles": [],
@@ -247,6 +249,13 @@ def build_parser() -> argparse.ArgumentParser:
     )
     lib_search.add_argument(
         "--max-iter", type=int, default=None, help="Override MAX_ITER of TOML file"
+    )
+    lib_search.add_argument(
+        "--query",
+        "-q",
+        type=str,
+        default=None,
+        help="Custom seed query to start from (overrides profile seed_queries)",
     )
     lib_search.set_defaults(func=cmd_library_search)
 

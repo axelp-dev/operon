@@ -57,10 +57,11 @@ max_selected = 15
 
 All `library` subcommands accept `-p / --profile <name>` to temporarily run against a specific profile without changing `data/.active_profile`.
 
-- **`library search [--max-iter N]`**: Executes `build_search_graph()` to iteratively query Europe PMC / PubMed / OpenAlex, score abstracts with Ollama, persist results to `data/<profile>/index.json` and `history.json`, and synthesize new Boolean queries.
+- **`library search [--max-iter N] [--query str]`**: Executes `build_search_graph()` to iteratively query PubMed / Europe PMC / OpenAlex, score abstracts with Ollama, persist results to `data/<profile>/index.json` and `history.json`, and synthesize new Boolean queries.
 - **`library snowball [--min-score S] [--min-refs R]`**: Executes `build_snowball_graph()` to extract outbound references from top-scored articles in `data/<profile>/index.json` via OpenAlex batching and evaluate co-cited foundational works.
+- **`library status [--top N]`**: Displays corpus statistics and top-scored articles for the active profile.
+- **`library export [--output PATH]`**: Export fetched library (only `index.json`) file into `.bib` file for Zotero import. 
 - **`library download [--min-score S]`**: *(Planned)* Downloads Open Access PDF and JATS XML files into `data/<profile>/pdf/` and `data/<profile>/xml/`.
-- **`library status [--top N]`**: *(Planned)* Displays corpus statistics and top-scored articles for the active profile.
 
 ### Downstream Modules (Roadmap)
 
